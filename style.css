@@ -23,6 +23,10 @@
     --stopwatch-bg: rgba(255, 255, 255, 0.1);
     --filter-icon: invert(100%);
     --setting-box: white;
+    --alarm-button: #e43922;
+    --alarm-button-hover: #fc0000;
+    --alarm-item-bg: rgba(255, 77, 77, 0.25);
+    --alarm-item-hover: rgba(255, 77, 77, 0.5);
 }
 
 /* Light Theme Variables (For future toggle) */
@@ -60,7 +64,7 @@ body {
     color: var(--text-color);
 }
 
-.clock-container, #calender-box, #stop-watch-main {
+.clock-container, #calender-box, #stop-watch-main, #alarm-box-main{
     border-radius: 50%;
     backdrop-filter: blur(14px);
     border-radius: 1.2rem;
@@ -381,4 +385,125 @@ button:disabled {
     color: var(--main-color) !important;
     background-color: var(--main-color-low) !important;
     border: 1px solid var(--color-light);
+}
+
+
+/* alarm setting*/
+#alarm-box-main{
+    position: absolute;
+    right: 88px;
+    bottom: 20px;
+    display: none;
+    padding: 1.2rem !important;
+}
+
+.alarm-box {
+    /* background: rgba(255, 255, 255, 0.2); */
+    background: var(--clock-bg);
+    padding: 15px;
+    border-radius: 15px;
+    width: 200px;
+    backdrop-filter: blur(12px);
+    /* border: 1px solid rgba(255, 255, 255, 0.3); */
+    border: 1px solid var(--stopwatch-border);
+    box-shadow: 0 8px 25px var(--stopwatch-shadow);
+    animation: fadeIn 0.5s ease;
+}
+
+#alarm-h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+#alarmTimeInput {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    margin-bottom: 15px;
+    /* background: rgba(255, 255, 255, 0.3); */
+    background: var(--main-color-low);
+    color: var(--main-color);
+    font-weight: bold;
+    backdrop-filter: blur(4px);
+}
+
+#setAlarmBtn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    background: var(--alarm-button);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+#setAlarmBtn:hover {
+    background: var(--alarm-button-hover);
+    transform: scale(1.02);
+}
+
+.alarms {
+    margin-top: 20px;
+    color: var(--text-color);
+}
+
+.alarm-item {
+    background: rgba(231, 36, 36, 0.3);
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+#alarmsList {
+    margin-top: 10px;
+}
+
+#alarmsList li {
+    list-style: none;
+    background: var(--alarm-item-bg);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: #fff;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+    cursor: default;
+}
+
+#alarmsList li:hover {
+    background: var(--alarm-item-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }

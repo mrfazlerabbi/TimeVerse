@@ -64,7 +64,10 @@ function runTime() {
         d.classList.toggle("active-day", i === dayIndex);
     });
 
-    document.getElementById("date").textContent = new_date.getDate();
+    document.getElementById("date").textContent = new_date
+      .getDate()
+      .toString()
+      .padStart(2, 0);
     document.getElementById("month").textContent = new_date.getMonth() + 1;
     document.getElementById("year").textContent = new_date.getFullYear();
 }
@@ -332,6 +335,71 @@ endOFDmY.addEventListener("click", function () {
         }, 8000);
     }
 });
+
+
+
+// alarm setting...
+
+
+let alarmTimeInput = document.querySelector("#alarmTimeInput");
+let alarmsList = document.getElementById("alarmsList");
+
+
+let addalarmArray = [];
+
+alarmTimeInput.addEventListener("change", function () {
+  let alarmTime = this.value;
+  if (!alarmTime) return;
+
+  let li = document.createElement("li");
+  li.textContent = alarmTime;
+  addalarmArray.push({ time: alarmTime, element: li });
+  alarmsList.appendChild(li);
+});
+
+document.querySelector("#setAlarmBtn").addEventListener("click", function () {
+  alarmTimeInput.value = "";
+});
+
+function cheekAlarm() {
+  let newTime = new Date();
+  let h = newTime.getHours().toString().padStart(2, "0");
+  let m = newTime.getMinutes().toString().padStart(2, "0");
+  let time = `${h}:${m}`;
+  addalarmArray.forEach((alarm, index) => {
+    if (alarm.time === time) {
+      document.getElementById("alarmSound").play();
+      addalarmArray.splice(index, 1);
+
+      alarmsList.removeChild(alarm.element);
+    }
+  });
+}
+
+cheekAlarm();
+setInterval(cheekAlarm, 1000);
+
+
+let alarm_set = document.querySelector("#AlarmNow");
+let alarm_box_display = document.getElementById("alarm-box-main");
+
+let alarm_display = true;
+let hideTimeout;
+alarm_set.addEventListener('click', function () {
+    if (alarm_display) {
+        alarm_box_display.style.display = 'block';
+        alarm_display = false;
+
+        hideTimeout = setTimeout(() => {
+            alarm_box_display.style.display = "none";
+            alarm_display = true;
+        }, 10000);
+    } else {
+        alarm_box_display.style.display = "none";
+        alarm_display = true;
+        clearTimeout(hideTimeout);
+    }
+})
 
 //update title
 

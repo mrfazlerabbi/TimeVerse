@@ -76,20 +76,33 @@
         </div>
     </div>
 
+    <div id="alarm-box-main">
+        <div class="alarm-box">
+            <h2 id="alarm-h2">Alarm Clock</h2>
+            <input type="time" id="alarmTimeInput">
+            <button id="setAlarmBtn">Set Alarm</button>
+
+            <div class="alarms">
+                <div id="alarmsList"></div>
+
+                <audio id="alarmSound" src="mixkit-classic-alarm-995.wav"></audio>
+            </div>
+        </div>
+    </div>
 
     <div id="setting">
         <div>
             <span id="switch-btn">
-                <img class="icon" id="switch-icon" src="img/calendar-line.png"/>
+                <img class="icon" id="switch-icon" src="img/calendar-line.png" />
             </span>
-            <span id="toggleFormate"><img title="Time Formate" class="icon" id="formatIcon" src="img/24.png"/></span>
+            <span id="toggleFormate"><img title="Time Formate" class="icon" id="formatIcon" src="img/24.png" /></span>
         </div>
         <!-- <div>
             <span title="Change time date"><img src="img/settings-line.png" class="icon"/></span>
             <span title="Themes"><img src="img/theme.png" class="icon" /></span>
         </div> -->
         <div>
-            <span title="Alarm"><img src="img/circular-alarm-clock-tool.png" class="icon" /></span>
+            <span title="Alarm" id="AlarmNow"><img src="img/circular-alarm-clock-tool.png" class="icon" /></span>
             <span title="Stop Watch" id="TimerW"><img src="img/stop.png" class="icon" /></span>
         </div>
         <div>
@@ -97,7 +110,7 @@
             <span title="Time Zone"><img src="img/time-zone-line.png" class="icon" /></span>
         </div>
         <div>
-            <span id="fullScreen" title="Full Screen"><img src="img/fullscreen-line.png" class="icon"/></span>
+            <span id="fullScreen" title="Full Screen"><img src="img/fullscreen-line.png" class="icon" /></span>
         </div>
     </div>
     <div id="das" class="icon"><img src="img/equalizer-line.png" /></div>
