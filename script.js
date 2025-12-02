@@ -272,6 +272,7 @@ let endWeek = document.getElementById("endWeek");
 let endMonth = document.getElementById("endMonth");
 let endYear = document.getElementById("endYear");
 let endOFDmY = document.getElementById("endOFDmY");
+let alarm_box_display = document.getElementById("alarm-box-main");
 let time_container = document.getElementById("time-container");
 
 function endOfDay() {
@@ -322,6 +323,7 @@ function endOfDay() {
 setInterval(endOfDay, 1000);
 
 let end = true;
+let hideTimeout1;
 endOFDmY.addEventListener("click", function () {
     end = !end;
     if (end) {
@@ -329,7 +331,12 @@ endOFDmY.addEventListener("click", function () {
         clearInterval(endOfDay);
     } else {
         time_container.style.display = "block";
-        setTimeout(function () {
+        if (!alarm_display == true) {
+          alarm_box_display.style.display = "none";
+            alarm_display == false;
+            clearTimeout(hideTimeout1)
+        }
+        hideTimeout1 = setTimeout(() => {
             time_container.style.display = "none";
             end = true;
         }, 8000);
@@ -381,16 +388,22 @@ setInterval(cheekAlarm, 1000);
 
 
 let alarm_set = document.querySelector("#AlarmNow");
-let alarm_box_display = document.getElementById("alarm-box-main");
+// let alarm_box_display = document.getElementById("alarm-box-main");
 
 let alarm_display = true;
-let hideTimeout;
+let hideTimeout2;
 alarm_set.addEventListener('click', function () {
     if (alarm_display) {
         alarm_box_display.style.display = 'block';
         alarm_display = false;
 
-        hideTimeout = setTimeout(() => {
+        if (!end == true) {
+            time_container.style.display = "none";
+            end = true;
+            clearInterval(endOfDay);
+        }
+
+        hideTimeout2 = setTimeout(() => {
             alarm_box_display.style.display = "none";
             alarm_display = true;
         }, 10000);
