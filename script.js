@@ -72,6 +72,14 @@ function runTime() {
     document.getElementById("year").textContent = new_date.getFullYear();
 }
 runTime();
+//theme toggle============
+
+const themeSwitcher = document.getElementById("theme-switcher-grid");
+
+themeSwitcher.addEventListener("click", function () {
+  document.body.classList.toggle("light-theme");
+  this.classList.toggle("night-theme");
+});
 
 //time formate toggle============
 
@@ -410,7 +418,7 @@ alarm_set.addEventListener('click', function () {
     } else {
         alarm_box_display.style.display = "none";
         alarm_display = true;
-        clearTimeout(hideTimeout);
+        clearTimeout(hideTimeout2);
     }
 })
 

@@ -1,36 +1,44 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 :root {
-    --start-color: #1a1a2e;
-    --end-color: #16213e;
-    --main-color: #ff0000;
-    --main-color-low: rgba(180, 0, 0, 0.2);
-    --text-color: rgb(255, 255, 255);
-    --text-color-low: rgba(255, 255, 255, 0.856);
-    --color-light: white;
-    --color-dark: black;
-    --calender-left: white;
-    --calender-right: orangered;
-    --clock-bg: rgb(0, 1, 12);
-    --stopwatch-border: rgba(0, 0, 0, 0.3);
-    --stopwatch-color: rgba(0, 172, 0, 0.808);
-    --stopwatch-shadow: rgba(0, 13, 56, 0.808);
-    --stopwatch-title-color: rgb(136, 255, 0);
-    --stopwatch-bg: rgba(255, 255, 255, 0.1);
-    --filter-icon: invert(100%);
-    --setting-box: white;
-    --alarm-button: #e43922;
-    --alarm-button-hover: #fc0000;
-    --alarm-item-bg: rgba(255, 77, 77, 0.25);
-    --alarm-item-hover: rgba(255, 77, 77, 0.5);
+  --start-color: #1a1a2e;
+  --end-color: #16213e;
+  --main-color: #ff0000;
+  --main-color-low: rgba(180, 0, 0, 0.2);
+  --text-color: rgb(255, 255, 255);
+  --text-color-low: rgba(255, 255, 255, 0.856);
+  --color-light: white;
+  --color-dark: black;
+  --calender-left: white;
+  --calender-right: orangered;
+  --clock-bg: rgb(0, 1, 12);
+  --stopwatch-border: rgba(0, 0, 0, 0.3);
+  --stopwatch-color: rgba(0, 172, 0, 0.808);
+  --stopwatch-shadow: rgba(0, 13, 56, 0.808);
+  --stopwatch-title-color: rgb(136, 255, 0);
+  --stopwatch-bg: rgba(255, 255, 255, 0.1);
+  --filter-icon: invert(100%);
+  --setting-box: white;
+  --alarm-button: #e43922;
+  --alarm-button-hover: #fc0000;
+  --alarm-item-bg: rgba(255, 77, 77, 0.25);
+  --alarm-item-hover: rgba(255, 77, 77, 0.5);
+  --border-color-light: #1c2135;
+  --border-color-dark: #f0f0e8;
+  --sun-color: #fabc1c;
+  --moon-color: #fffdf2;
+  --day-bg-color: #0dbdf6;
+  --night-bg-color: #272a30;
+  --cloud-color: #fffdf2;
+  --star-color: #fffdf2;
 }
 
 /* Light Theme Variables (For future toggle) */
-/* :root {
+.light-theme {
     --start-color: #f8f0ff;
     --end-color: #ffe4e1;
     --main-color: #4b0082;
@@ -49,461 +57,626 @@
     --stopwatch-bg: rgba(0, 0, 0, 0.1);
     --filter-icon: invert(10%) sepia(95%) saturate(9000%) hue-rotate(270deg) brightness(65%) contrast(130%);
     --setting-box: var(--main-color);
-} */
+}
 
 html {
-    width: 100%;
+  width: 100%;
 }
 
 body {
-    background: linear-gradient(135deg, var(--start-color), var(--end-color));
-    display: flex;
-    justify-self: center;
-    align-items: center;
-    min-height: 100vh;
-    color: var(--text-color);
+  background: linear-gradient(135deg, var(--start-color), var(--end-color));
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  min-height: 100vh;
+  color: var(--text-color);
 }
 
-.clock-container, #calender-box, #stop-watch-main, #alarm-box-main{
-    border-radius: 50%;
-    backdrop-filter: blur(14px);
-    border-radius: 1.2rem;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-    padding: 2.5rem;
-    transition: backdrop-filter 0.5s;
+.clock-container,
+#calender-box,
+#stop-watch-main,
+#alarm-box-main {
+  border-radius: 50%;
+  backdrop-filter: blur(14px);
+  border-radius: 1.2rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  padding: 2.5rem;
+  transition: backdrop-filter 0.5s;
 }
 
 #stop-watch-main {
-    border-radius: 50% !important;
-    display: none;
+  border-radius: 50% !important;
+  display: none;
 }
 
 #clock_box {
-    font-size: 30px;
-    padding: 8px 30px;
-    height: 198px;
-    width: 460px;
-    background-color: var(--clock-bg);
-    border: 5px solid var(--main-color-low);
-    transition: background 0.5s, border-color 0.5s;
-    border-radius: 1rem;
+  font-size: 30px;
+  padding: 8px 30px;
+  height: 198px;
+  width: 460px;
+  background-color: var(--clock-bg);
+  border: 5px solid var(--main-color-low);
+  transition: background 0.5s, border-color 0.5s;
+  border-radius: 1rem;
 }
 
 #clock_box h1 {
-    font-family: 'Courier New', monospace;
-    font-size: 2em;
+  font-family: "Courier New", monospace;
+  font-size: 2em;
 }
 
 #clock_box h1.clone {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 2.6em;
-    margin-bottom: 12px;
-    color: var(--main-color);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 2.6em;
+  margin-bottom: 12px;
+  color: var(--main-color);
 }
 
 #clock_box #time .am_pm {
-    font-family: 'Courier New', monospace;
-    color: var(--main-color);
-    font-size: .7em;
+  font-family: "Courier New", monospace;
+  color: var(--main-color);
+  font-size: 0.7em;
 }
 
-#clock_box #time, #weekdays {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+#clock_box #time,
+#weekdays {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-#hours, #min, #sec, #date, #month, #year, #temp {
-    font-family: 'Courier New', monospace;
-    padding: 0.7px;
-    background-color: var(--main-color-low);
-    color: var(--main-color);
+#hours,
+#min,
+#sec,
+#date,
+#month,
+#year,
+#temp {
+  font-family: "Courier New", monospace;
+  padding: 0.7px;
+  background-color: var(--main-color-low);
+  color: var(--main-color);
 }
 
 .Data-Row {
-    font-family: 'Courier New', monospace;
-    font-size: .5em;
+  font-family: "Courier New", monospace;
+  font-size: 0.5em;
 }
 
 .day {
-    font-family: 'Courier New', monospace;
-    color: var(--text-color-low);
-    font-size: .7em;
+  font-family: "Courier New", monospace;
+  color: var(--text-color-low);
+  font-size: 0.7em;
 }
 
 .day.active-day {
-    opacity: 1;
-    font-weight: bolder;
-    color: var(--main-color);
+  opacity: 1;
+  font-weight: bolder;
+  color: var(--main-color);
 }
 
 .date-row {
-    color: var(--text-color);
-    margin-top: 5PX;
-    display: flex;
-    justify-content: space-between;
-    font-size: .9em;
+  color: var(--text-color);
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9em;
 }
 
+/* theme style */
+
+/* theme link https: //codepen.io/jamiewilsonict/pen/LYKGjdb */
+
+.theme-switcher-grid {
+    bottom: 13px;
+    right: 45px;
+    display: grid;
+    grid-template-columns: repeat(54, 1px);
+    grid-template-rows: repeat(24, 1px);
+    gap: 0;
+    position: absolute;
+    background-color: var(--day-bg-color);
+    border-radius: 49px;
+    border: 1px solid var(--border-color-light);
+    cursor: pointer;
+    transition: background-color 0.8s ease, border-color 0.8s ease;
+    appearance: none;
+    padding: 0;
+}
+
+/* NIGHT THEME */
+.theme-switcher-grid.night-theme {
+    background-color: var(--night-bg-color);
+    border-color: var(--border-color-dark);
+}
+
+.sun {
+    background-color: var(--sun-color);
+    grid-column: 3 / 23;
+    grid-row: 3 / 23;
+    border-radius: 50%;
+    transition: grid-column 0.8s ease, background-color 0.8s ease;
+    height: 20px;
+}
+
+.theme-switcher-grid.night-theme .sun {
+    grid-column: 33 / 53;
+    background-color: var(--moon-color);
+}
+
+.moon-overlay {
+    position: absolute;
+    border-radius: 50%;
+    transition: left 0.8s ease, background-color 0.8s ease;
+    z-index: 1;
+    background-color: var(--day-bg-color);
+}
+
+.theme-switcher-grid.night-theme .moon-overlay {
+    display: block;
+    left: calc(28 / 54 * 100%);
+    top: calc(4 / 29 * 100%);
+    width: 18px;
+    height: 18px;
+    background-color: var(--night-bg-color);
+}
+
+.cloud-ball {
+    background-color: var(--cloud-color);
+    border-radius: 50%;
+    width: 9px;
+    height: 9px;
+    position: absolute;
+    transition: all 0.8s ease;
+    z-index: 2;
+}
+
+/* Positioning for clouds in day */
+#ball1 {
+    top: calc((8 / 24) * 100%);
+    left: calc((12 / 54) * 100%);
+}
+
+#ball2 {
+    top: calc((8 / 24) * 100%);
+    left: calc((17 / 54) * 100%);
+}
+
+#ball3 {
+    top: calc((8 / 24) * 100%);
+    left: calc((22 / 54) * 100%);
+}
+
+#ball4 {
+    top: calc((6 / 24) * 100%);
+    left: calc((17 / 54) * 100%);
+}
+
+/* Night cloud positions */
+.theme-switcher-grid.night-theme #ball1 {
+    top: calc((16 / 24) * 100%);
+    left: calc((16 / 54) * 100%);
+    width: 2px;
+    height: 2px;
+}
+
+.theme-switcher-grid.night-theme #ball2 {
+    top: calc((3 / 24) * 100%);
+    left: calc((22 / 54) * 100%);
+    width: 2px;
+    height: 2px;
+}
+
+.theme-switcher-grid.night-theme #ball3 {
+    top: calc((10 / 24) * 100%);
+    left: calc((29 / 54) * 100%);
+    width: 2px;
+    height: 2px;
+}
+
+.theme-switcher-grid.night-theme #ball4 {
+    top: calc((5 / 24) * 100%);
+    left: calc((34 / 54) * 100%);
+    width: 2px;
+    height: 2px;
+}
+
+.star {
+    background-color: var(--star-color);
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+#star1 {
+    top: calc((7 / 24) * 100%);
+    left: calc((10 / 54) * 100%);
+    border-radius: 50%;
+}
+
+#star2 {
+    top: calc((9 / 24) * 100%);
+    left: calc((16 / 54) * 100%);
+    border-radius: 50%;
+}
+
+#star3 {
+    top: calc((13 / 24) * 100%);
+    left: calc((23 / 54) * 100%);
+    border-radius: 50%;
+}
+
+#star4 {
+    top: calc((18 / 24) * 100%);
+    left: calc((29 / 54) * 100%);
+    border-radius: 50%;
+}
+
+/* Stars appear at night */
+.theme-switcher-grid.night-theme #star1,
+.theme-switcher-grid.night-theme #star2,
+.theme-switcher-grid.night-theme #star3,
+.theme-switcher-grid.night-theme #star4 {
+    opacity: 1;
+}
+
+/* calender style */
 #calender-box {
-    display: none;
+  display: none;
 }
 
 body #calender {
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    width: 270px;
-    height: 200px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  width: 270px;
+  height: 200px;
 }
 
 #left-c,
 #right-c {
-    padding: 10px;
-    flex-direction: column;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Courier New', monospace;
+  padding: 10px;
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", monospace;
 }
 
 #left-c {
-    width: 55%;
-    height: 100%;
-    background-color: var(--calender-left);
-    color: var(--color-dark);
+  width: 55%;
+  height: 100%;
+  background-color: var(--calender-left);
+  color: var(--color-dark);
 }
 
 #left-c h1 {
-    font-size: 80px;
+  font-size: 80px;
 }
 
 #left-c h2 {
-    font-size: 22px;
-    font-weight: 900;
+  font-size: 22px;
+  font-weight: 900;
 }
 
 #right-c h4 {
-    font-family: 'Courier New', monospace;
-    font-size: 20px;
+  font-family: "Courier New", monospace;
+  font-size: 20px;
 }
 
 #c-month {
-    font-weight: 400 !important;
+  font-weight: 400 !important;
 }
 
 #right-c {
-    color: var(--color-light);
-    width: 45%;
-    height: 100%;
-    background-color: var(--calender-right);
+  color: var(--color-light);
+  width: 45%;
+  height: 100%;
+  background-color: var(--calender-right);
 }
 
 #das {
-    position: fixed;
-    bottom: 10px;
-    right: 15px;
-    z-index: 1000;
-    cursor: default;
+  position: fixed;
+  bottom: 10px;
+  right: 15px;
+  z-index: 1000;
+  cursor: default;
 }
 
 #setting {
-    position: absolute;
-    background-color: transparent;
-    border: 2px solid var(--setting-box);
-    border-radius: 15px;
-    padding: 6px;
-    bottom: 50px;
-    right: 10px;
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(30px);
-    transition: opacity 0.3s ease-out, visibility 0.3s ease-out, transform 0.3s ease-out;
+  position: absolute;
+  background-color: transparent;
+  border: 2px solid var(--setting-box);
+  border-radius: 15px;
+  padding: 6px;
+  bottom: 50px;
+  right: 10px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(30px);
+  transition: opacity 0.3s ease-out, visibility 0.3s ease-out,
+    transform 0.3s ease-out;
 }
 
 #setting.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
 }
 
 .icon {
-    filter: var(--filter-icon);
+  filter: var(--filter-icon);
 }
 
-
-
-
 #stop-watch-box {
-    display: flex;
-    align-items: center;
-    align-content: space-around;
-    flex-direction: column;
-    justify-content: center;
-    border: 15px solid var(--stopwatch-border);
-    color: var(--stopwatch-color);
-    box-shadow: 0px 0px 25px 1px var(--stopwatch-shadow);
-    height: 310px;
-    width: 310px;
-    border-radius: 50%;
-    background: var(--stopwatch-bg);
-    font-size: 20px;
+  display: flex;
+  align-items: center;
+  align-content: space-around;
+  flex-direction: column;
+  justify-content: center;
+  border: 15px solid var(--stopwatch-border);
+  color: var(--stopwatch-color);
+  box-shadow: 0px 0px 25px 1px var(--stopwatch-shadow);
+  height: 310px;
+  width: 310px;
+  border-radius: 50%;
+  background: var(--stopwatch-bg);
+  font-size: 20px;
 }
 
 .timerClass {
-    background-color: transparent;
+  background-color: transparent;
 }
 
 #stHeading {
-    font-size: 1.8rem;
-    position: relative;
+  font-size: 1.8rem;
+  position: relative;
 
-    &::before {
-        content: attr(data-xtra);
-        position: absolute;
-        color: var(--stopwatch-title-color);
-        border-right: 3px solid;
-        overflow: hidden;
-        white-space: nowrap;
-        filter: drop-shadow(0 0 10px var(--stopwatch-color)) drop-shadow(0 0 10px var(--stopwatch-color));
-        animation: typing 4s linear infinite;
-    }
+  &::before {
+    content: attr(data-xtra);
+    position: absolute;
+    color: var(--stopwatch-title-color);
+    border-right: 3px solid;
+    overflow: hidden;
+    white-space: nowrap;
+    filter: drop-shadow(0 0 10px var(--stopwatch-color))
+      drop-shadow(0 0 10px var(--stopwatch-color));
+    animation: typing 4s linear infinite;
+  }
 }
 
 @keyframes typing {
+  0%,
+  100% {
+    width: 0%;
+  }
 
-    0%,
-    100% {
-        width: 0%;
-    }
-
-    50%,
-    90% {
-        width: 100%;
-    }
+  50%,
+  90% {
+    width: 100%;
+  }
 }
 
 .display {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin: 20px 0;
-    font-family: 'Courier New', monospace;
-    background: rgba(0, 0, 0, 0.3);
-    padding: 12px;
-    border-radius: 10px;
-    letter-spacing: 3px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 20px 0;
+  font-family: "Courier New", monospace;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 12px;
+  border-radius: 10px;
+  letter-spacing: 3px;
 }
 
 button {
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s;
-    gap: 8px;
-    padding: 2px 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  gap: 8px;
+  padding: 2px 5px;
 }
 
 .btn-start {
-    background: linear-gradient(to right, #00b09b, #96c93d);
-    color: var(--color-light);
+  background: linear-gradient(to right, #00b09b, #96c93d);
+  color: var(--color-light);
 }
 
 .btn-pause {
-    background: linear-gradient(to right, #ff5e62, #ff9966);
-    color: var(--color-light);
+  background: linear-gradient(to right, #ff5e62, #ff9966);
+  color: var(--color-light);
 }
 
 .btn-reset {
-    background: linear-gradient(to right, #8e2de2, #4a00e0);
-    color: var(--color-light);
+  background: linear-gradient(to right, #8e2de2, #4a00e0);
+  color: var(--color-light);
 }
 
 button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
 button:active {
-    transform: translateY(0);
+  transform: translateY(0);
 }
 
 button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-}
-
-
-.time-container {
-    display: none;
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .time-container {
-    position: absolute;
-    right: 88px;
-    bottom: 35px;
-    background-color: var(--clock-bg);
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    padding: 20px;
-    width: 280px;
-    border-top: 6px solid var(--main-color);
-    transition: opacity 0.3s ease-out, visibility 0.3s ease-out, transform 0.3s ease-out;
+  display: none;
+}
+
+.time-container {
+  position: absolute;
+  right: 88px;
+  bottom: 45px;
+  background-color: var(--clock-bg);
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  width: 280px;
+  border-top: 6px solid var(--main-color);
+  transition: opacity 0.3s ease-out, visibility 0.3s ease-out,
+    transform 0.3s ease-out;
 }
 
 .time-item {
-    display: flex;
-    
-    justify-content: space-between;
-    align-items: center;
-    padding: 5px 0;
-    border-bottom: 1px solid var(--text-color-low);
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--text-color-low);
 }
 
 .time-item:last-child {
-    border-bottom: none;
+  border-bottom: none;
 }
 
 .label {
-    font-weight: 900;
-    color: var(--text-color);
-    font-size: .9em;
+  font-weight: 900;
+  color: var(--text-color);
+  font-size: 0.9em;
 }
 
 .value {
-    font-weight: 700;
-    font-size: .9em;
-    padding: 5px 12px;
-    border-radius: 6px;
-    min-width: 80px;
-    text-align: center;
+  font-weight: 700;
+  font-size: 0.9em;
+  padding: 5px 12px;
+  border-radius: 6px;
+  min-width: 80px;
+  text-align: center;
 }
 
 .time-value,
 .day-value {
-    color: var(--main-color) !important;
-    background-color: var(--main-color-low) !important;
-    border: 1px solid var(--color-light);
+  color: var(--main-color) !important;
+  background-color: var(--main-color-low) !important;
+  border: 1px solid var(--color-light);
 }
 
-
 /* alarm setting*/
-#alarm-box-main{
-    position: absolute;
-    right: 88px;
-    bottom: 20px;
-    display: none;
-    padding: 1.2rem !important;
+#alarm-box-main {
+  position: absolute;
+  right: 88px;
+  bottom: 45px;
+  display: none;
+  padding: 1.2rem !important;
 }
 
 .alarm-box {
-    /* background: rgba(255, 255, 255, 0.2); */
-    background: var(--clock-bg);
-    padding: 15px;
-    border-radius: 15px;
-    width: 200px;
-    backdrop-filter: blur(12px);
-    /* border: 1px solid rgba(255, 255, 255, 0.3); */
-    border: 1px solid var(--stopwatch-border);
-    box-shadow: 0 8px 25px var(--stopwatch-shadow);
-    animation: fadeIn 0.5s ease;
+  /* background: rgba(255, 255, 255, 0.2); */
+  background: var(--clock-bg);
+  padding: 15px;
+  border-radius: 15px;
+  width: 200px;
+  backdrop-filter: blur(12px);
+  /* border: 1px solid rgba(255, 255, 255, 0.3); */
+  border: 1px solid var(--stopwatch-border);
+  box-shadow: 0 8px 25px var(--stopwatch-shadow);
+  animation: fadeIn 0.5s ease;
 }
 
 #alarm-h2 {
-    text-align: center;
-    margin-bottom: 20px;
-    color: var(--text-color);
-    font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text-color);
+  font-weight: bold;
 }
 
 #alarmTimeInput {
-    width: 100%;
-    padding: 12px;
-    font-size: 16px;
-    border-radius: 8px;
-    border: none;
-    outline: none;
-    margin-bottom: 15px;
-    /* background: rgba(255, 255, 255, 0.3); */
-    background: var(--main-color-low);
-    color: var(--main-color);
-    font-weight: bold;
-    backdrop-filter: blur(4px);
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  margin-bottom: 15px;
+  /* background: rgba(255, 255, 255, 0.3); */
+  background: var(--main-color-low);
+  color: var(--main-color);
+  font-weight: bold;
+  backdrop-filter: blur(4px);
 }
 
 #setAlarmBtn {
-    width: 100%;
-    padding: 12px;
-    font-size: 16px;
-    border: none;
-    background: var(--alarm-button);
-    color: #fff;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.25s;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  background: var(--alarm-button);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.25s;
 }
 
 #setAlarmBtn:hover {
-    background: var(--alarm-button-hover);
-    transform: scale(1.02);
+  background: var(--alarm-button-hover);
+  transform: scale(1.02);
 }
 
 .alarms {
-    margin-top: 20px;
-    color: var(--text-color);
+  margin-top: 20px;
+  color: var(--text-color);
 }
 
 .alarm-item {
-    background: rgba(231, 36, 36, 0.3);
-    padding: 10px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 600;
-    backdrop-filter: blur(5px);
+  background: rgba(231, 36, 36, 0.3);
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
 }
-
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-
 #alarmsList {
-    margin-top: 10px;
+  margin-top: 10px;
 }
 
 #alarmsList li {
-    list-style: none;
-    background: var(--alarm-item-bg);
-    padding: 10px 12px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 600;
-    color: #fff;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    transition: 0.3s;
-    cursor: default;
+  list-style: none;
+  background: var(--alarm-item-bg);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+  cursor: default;
 }
 
 #alarmsList li:hover {
-    background: var(--alarm-item-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  background: var(--alarm-item-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
