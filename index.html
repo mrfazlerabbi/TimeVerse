@@ -10,141 +10,133 @@
 
 <body>
     <div class="clock-container">
-        <div id="clock_box">
+        <div id="clockBox">
             <div id="time">
                 <h1 id="hours">HH</h1>
-                <h1 class="clone">:</h1>
-                <h1 id="min">MM</h1>
-                <h1 class="clone">:</h1>
-                <h1 id="sec">SS</h1>
-                <div id="am_pm_container">
-                    <div class="am_pm" id="am">AM</div>
-                    <div class="am_pm" id="pm">PM</div>
+                <h1 class="colon">:</h1>
+                <h1 id="minutes">MM</h1>
+                <h1 class="colon">:</h1>
+                <h1 id="seconds">SS</h1>
+                <div id="amPmContainer">
+                    <div class="amPm" id="am">AM</div>
+                    <div class="amPm" id="pm">PM</div>
                 </div>
             </div>
             <div id="weekdays">
-                <span class="day">SUN</span>
-                <span class="day">MON</span>
-                <span class="day">TUE</span>
-                <span class="day">WED</span>
-                <span class="day">THU</span>
-                <span class="day">FRI</span>
-                <span class="day">SAT</span>
+                <span class="weekday">SUN</span>
+                <span class="weekday">MON</span>
+                <span class="weekday">TUE</span>
+                <span class="weekday">WED</span>
+                <span class="weekday">THU</span>
+                <span class="weekday">FRI</span>
+                <span class="weekday">SAT</span>
             </div>
             <div class="date-row">
-                <span><span id="date">00</span><span class="Data-Row"> DATE</span></span>
-                <span><span id="month">00</span><span class="Data-Row"> MONTH</span></span>
-                <span><span id="year">0000</span><span class="Data-Row"> YEAR</span></span>
-                <span><span class="Data-Row">TEMP </span><span id="temp">00°C</span></span>
+                <span><span id="date">00</span><span class="data-label"> DATE</span></span>
+                <span><span id="month">00</span><span class="data-label"> MONTH</span></span>
+                <span><span id="year">0000</span><span class="data-label"> YEAR</span></span>
+                <span><span class="data-label">TEMP </span><span id="temperature">00°C</span></span>
             </div>
         </div>
     </div>
 
-    <button class="theme-switcher-grid" id="theme-switcher-grid" aria-label="Switch theme">
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
         <div class="sun"></div>
         <div class="moon-overlay"></div>
-        <div class="cloud-ball" id="ball1"></div>
-        <div class="cloud-ball" id="ball2"></div>
-        <div class="cloud-ball" id="ball3"></div>
-        <div class="cloud-ball" id="ball4"></div>
+        <div class="cloud-ball" id="cloudBall1"></div>
+        <div class="cloud-ball" id="cloudBall2"></div>
+        <div class="cloud-ball" id="cloudBall3"></div>
+        <div class="cloud-ball" id="cloudBall4"></div>
         <div class="star" id="star1"></div>
         <div class="star" id="star2"></div>
         <div class="star" id="star3"></div>
         <div class="star" id="star4"></div>
     </button>
 
-    <div id="calender-box">
-        <div id="calender">
-            <div id="left-c">
-                <h1 id="c-date">00</h1>
-                <h2 id="c-day"></h2>
+    <div id="calendarContainer">
+        <div id="calendar">
+            <div id="calendarLeft">
+                <h1 id="calendarDate">00</h1>
+                <h2 id="calendarDay"></h2>
             </div>
-            <div id="right-c">
-                <h4 id="c-month"></h4>
-                <h4 id="c-year">0000</h4>
+            <div id="calendarRight">
+                <h4 id="calendarMonth"></h4>
+                <h4 id="calendarYear">0000</h4>
             </div>
         </div>
     </div>
 
-    <div id="stop-watch-main">
-        <div id="stop-watch">
-            <div id="stop-watch-box">
-                <h1 id="stHeading" data-xtra="&clubs; Stop Watch &clubs;"="">
-                    &clubs; Stop Watch &clubs;
-                </h1>
+    <div id="stopwatchContainer">
+        <div id="stopwatch">
+            <div id="stopwatchBox">
+                <h1 id="stopwatchHeading" data-extra="&clubs; Stop Watch &clubs;">&clubs; Stop Watch &clubs;</h1>
                 <div id="timerDisplay" class="display">00:00:00</div>
-                <div id="all-timer-icon">
-                    <button class="timerClass btn-pause" id="pauseTimerBtn">
-                        <span class="icon"><img src="img/stop-circle-line.png" alt="" /></span>
+                <div id="timerControls">
+                    <button class="timer-btn btn-pause" id="pauseTimerBtn">
+                        <span class="icon"><img src="img/stop-circle-line.png" alt="Pause" /></span>
                     </button>
-                    <button class="timerClass btn-start" id="startTimerBtn">
-                        <span class="icon"><img src="img/play-circle-line.png" /></span>
+                    <button class="timer-btn btn-start" id="startTimerBtn">
+                        <span class="icon"><img src="img/play-circle-line.png" alt="Start" /></span>
                     </button>
-                    <button class="timerClass btn-reset" id="resetTimer">
-                        <span class="icon"><img src="img/refresh-line.png" alt="" /></span>
+                    <button class="timer-btn btn-reset" id="resetTimerBtn">
+                        <span class="icon"><img src="img/refresh-line.png" alt="Reset" /></span>
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="alarm-box-main">
+    <div id="alarmContainer">
         <div class="alarm-box">
-            <h2 id="alarm-h2">Alarm Clock</h2>
+            <h2 id="alarmHeading">Alarm Clock</h2>
             <input type="time" id="alarmTimeInput">
             <button id="setAlarmBtn">Set Alarm</button>
 
             <div class="alarms">
                 <div id="alarmsList"></div>
-
-                <audio id="alarmSound" src="mixkit-classic-alarm-995.wav"></audio>
+                <audio id="alarmSound" src="music/mixkit-classic-alarm-995.wav"></audio>
             </div>
         </div>
     </div>
 
-    <div id="setting">
+    <div id="settingsPanel">
         <div>
-            <span id="switch-btn">
-                <img class="icon" id="switch-icon" src="img/calendar-line.png" />
+            <span id="toggleViewBtn">
+                <img class="icon" id="toggleViewIcon" src="img/calendar-line.png" alt="Toggle View" />
             </span>
-            <span id="toggleFormate"><img title="Time Formate" class="icon" id="formatIcon" src="img/24.png" /></span>
-        </div>
-        <!-- <div>
-            <span title="Change time date"><img src="img/settings-line.png" class="icon"/></span>
-            <span title="Themes"><img src="img/theme.png" class="icon" /></span>
-        </div> -->
-        <div>
-            <span title="Alarm" id="AlarmNow"><img src="img/circular-alarm-clock-tool.png" class="icon" /></span>
-            <span title="Stop Watch" id="TimerW"><img src="img/stop.png" class="icon" /></span>
+            <span id="toggleFormat"><img title="Time Format" class="icon" id="formatIcon" src="img/24.png" alt="Format" /></span>
         </div>
         <div>
-            <span title="Help" id="endOFDmY"><img src="img/question-mark.png" class="icon" /></span>
-            <span id="fullScreen" title="Full Screen"><img src="img/fullscreen-line.png" class="icon" /></span>
+            <span title="Alarm" id="toggleAlarmBtn"><img src="img/circular-alarm-clock-tool.png" class="icon" alt="Alarm" /></span>
+            <span title="Stop Watch" id="toggleStopwatchBtn"><img src="img/stop.png" class="icon" alt="Stopwatch" /></span>
+        </div>
+        <div>
+            <span title="Help" id="toggleTimeInfoBtn"><img src="img/question-mark.png" class="icon" alt="Help" /></span>
+            <span id="toggleFullscreenBtn" title="Full Screen"><img src="img/fullscreen-line.png" class="icon" alt="Fullscreen" /></span>
         </div>
     </div>
-    <div id="das" class="icon"><img src="img/equalizer-line.png" /></div>
+    <div id="settingsToggle" class="icon"><img src="img/equalizer-line.png" alt="Settings" /></div>
 
-
-    <div class="time-container" id="time-container">
-        <div class="time-item">
-            <span class="label">Time to End of Day:</span>
-            <span class="value time-value" id="endDay">00 : 00 : 00</span>
+    <div class="time-info-container" id="timeInfoContainer">
+        <div class="time-info-item">
+            <span class="info-label">Time to End of Day:</span>
+            <span class="info-value time-value" id="endDay">00 : 00 : 00</span>
         </div>
-        <div class="time-item">
-            <span class="label">Days to End of Week:</span>
-            <span class="value day-value" id="endWeek">00</span>
+        <div class="time-info-item">
+            <span class="info-label">Days to End of Week:</span>
+            <span class="info-value day-value" id="endWeek">00</span>
         </div>
-        <div class="time-item">
-            <span class="label">Days to End of Month:</span>
-            <span class="value day-value" id="endMonth">00</span>
+        <div class="time-info-item">
+            <span class="info-label">Days to End of Month:</span>
+            <span class="info-value day-value" id="endMonth">00</span>
         </div>
-        <div class="time-item">
-            <span class="label">Days to End of Year:</span>
-            <span class="value day-value" id="endYear">00</span>
+        <div class="time-info-item">
+            <span class="info-label">Days to End of Year:</span>
+            <span class="info-value day-value" id="endYear">00</span>
         </div>
     </div>
+
+    <script src="script.js"></script>
 </body>
-
-<script src="script.js"></script>
 
 </html>

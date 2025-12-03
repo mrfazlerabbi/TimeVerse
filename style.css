@@ -1,62 +1,144 @@
+/* ============================================
+   ROOT VARIABLES - THEME SYSTEM
+   ============================================ */
+:root {
+  /* Base Colors - Dark Theme Default */
+  --color-bg-start: #1a1a2e;
+  --color-bg-end: #16213e;
+  --color-primary: #ff0000;
+  --color-primary-low: rgba(180, 0, 0, 0.2);
+  --color-text: rgb(255, 255, 255);
+  --color-text-low: rgba(255, 255, 255, 0.856);
+  --color-light: white;
+  --color-dark: black;
+
+  /* Border Colors */
+  --color-border-light: #1c2135;
+  --color-border-dark: #f0f0e8;
+
+  /* Component Colors - Dark Theme */
+  --color-clock-bg: rgb(0, 1, 12);
+  --color-calendar-left: white;
+  --color-calendar-right: orangered;
+
+  /* Stopwatch Colors - Dark Theme */
+  --color-stopwatch-border: rgba(0, 0, 0, 0.3);
+  --color-stopwatch: rgba(0, 172, 0, 0.808);
+  --color-stopwatch-shadow: rgba(0, 13, 56, 0.808);
+  --color-stopwatch-title: rgb(136, 255, 0);
+  --color-stopwatch-bg: rgba(255, 255, 255, 0.1);
+
+  /* Alarm Colors - Dark Theme */
+  --color-alarm-btn: #e43922;
+  --color-alarm-btn-hover: #fc0000;
+  --color-alarm-item-bg: rgba(255, 77, 77, 0.25);
+  --color-alarm-item-hover: rgba(255, 77, 77, 0.5);
+
+  /* Button Gradients - Dark Theme */
+  --gradient-start: linear-gradient(to right, #00b09b, #96c93d);
+  --gradient-pause: linear-gradient(to right, #ff5e62, #ff9966);
+  --gradient-reset: linear-gradient(to right, #8e2de2, #4a00e0);
+
+  /* Theme Toggle Colors */
+  --color-sun: #fabc1c;
+  --color-moon: #fffdf2;
+  --color-day-bg: #0dbdf6;
+  --color-night-bg: #272a30;
+  --color-cloud: #fffdf2;
+  --color-star: #fffdf2;
+
+  /* Icon Filter - Dark Theme Default */
+  --filter-icon: invert(100%);
+
+  /* Settings Panel - Dark Theme */
+  --color-settings-border: white;
+
+  /* Animation Durations */
+  --transition-fast: 0.3s;
+  --transition-medium: 0.5s;
+  --transition-slow: 0.8s;
+
+  /* Typography */
+  --font-family-primary: "Courier New", monospace;
+  --font-family-secondary: "Courier New", Courier, monospace;
+
+  /* Shadows */
+  --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 12px 32px rgba(0, 0, 0, 0.15);
+
+  /* Border Radius */
+  --radius-small: 6px;
+  --radius-medium: 8px;
+  --radius-large: 10px;
+  --radius-xl: 15px;
+  --radius-xxl: 1rem;
+  --radius-circle: 50%;
+
+  /* Spacing */
+  --spacing-xs: 5px;
+  --spacing-sm: 10px;
+  --spacing-md: 15px;
+  --spacing-lg: 20px;
+  --spacing-xl: 25px;
+
+  /* Z-index */
+  --z-low: 1;
+  --z-medium: 2;
+  --z-high: 1000;
+}
+
+/* ============================================
+   LIGHT THEME OVERRIDES
+   ============================================ */
+.light-theme {
+  /* Base Colors - Light Theme */
+  --color-bg-start: #f8f0ff;
+  --color-bg-end: #ffe4e1;
+  --color-primary: #4b0082;
+  --color-primary-low: rgba(75, 0, 130, 0.15);
+  --color-text: #1f1a27;
+  --color-text-low: rgba(31, 26, 39, 0.7);
+  --color-light: #ffffff;
+  --color-dark: #000000;
+
+  /* Component Colors - Light Theme */
+  --color-calendar-left: white;
+  --color-calendar-right: #693a63;
+  --color-clock-bg: #ffffff;
+
+  /* Stopwatch Colors - Light Theme */
+  --color-stopwatch-border: rgba(212, 0, 255, 0.3);
+  --color-stopwatch: rgb(75, 0, 130);
+  --color-stopwatch-shadow: rgba(75, 0, 130, 0.2);
+  --color-stopwatch-title: #000000;
+  --color-stopwatch-bg: rgba(0, 0, 0, 0.1);
+
+  /* Button Gradients - Light Theme */
+  --gradient-start: linear-gradient(to right, #667eea, #764ba2);
+  --gradient-pause: linear-gradient(to right, #f093fb, #f5576c);
+  --gradient-reset: linear-gradient(to right, #4facfe, #00f2fe);
+
+  /* Icon Filter - Light Theme */
+  --filter-icon: invert(10%) sepia(95%) saturate(9000%) hue-rotate(270deg) brightness(65%) contrast(130%);
+
+  /* Settings Panel - Light Theme */
+  --color-settings-border: var(--color-primary);
+
+  /* Alarm Colors - Light Theme */
+  --color-alarm-btn: #8a2be2;
+  --color-alarm-btn-hover: #9400d3;
+  --color-alarm-item-bg: rgba(138, 43, 226, 0.25);
+  --color-alarm-item-hover: rgba(138, 43, 226, 0.5);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
-
-:root {
-  --start-color: #1a1a2e;
-  --end-color: #16213e;
-  --main-color: #ff0000;
-  --main-color-low: rgba(180, 0, 0, 0.2);
-  --text-color: rgb(255, 255, 255);
-  --text-color-low: rgba(255, 255, 255, 0.856);
-  --color-light: white;
-  --color-dark: black;
-  --calender-left: white;
-  --calender-right: orangered;
-  --clock-bg: rgb(0, 1, 12);
-  --stopwatch-border: rgba(0, 0, 0, 0.3);
-  --stopwatch-color: rgba(0, 172, 0, 0.808);
-  --stopwatch-shadow: rgba(0, 13, 56, 0.808);
-  --stopwatch-title-color: rgb(136, 255, 0);
-  --stopwatch-bg: rgba(255, 255, 255, 0.1);
-  --filter-icon: invert(100%);
-  --setting-box: white;
-  --alarm-button: #e43922;
-  --alarm-button-hover: #fc0000;
-  --alarm-item-bg: rgba(255, 77, 77, 0.25);
-  --alarm-item-hover: rgba(255, 77, 77, 0.5);
-  --border-color-light: #1c2135;
-  --border-color-dark: #f0f0e8;
-  --sun-color: #fabc1c;
-  --moon-color: #fffdf2;
-  --day-bg-color: #0dbdf6;
-  --night-bg-color: #272a30;
-  --cloud-color: #fffdf2;
-  --star-color: #fffdf2;
-}
-
-/* Light Theme Variables (For future toggle) */
-.light-theme {
-    --start-color: #f8f0ff;
-    --end-color: #ffe4e1;
-    --main-color: #4b0082;
-    --main-color-low: rgba(75, 0, 130, 0.15);
-    --text-color: #1f1a27;
-    --text-color-low: rgba(31, 26, 39, 0.7);
-    --color-light: #ffffff;
-    --color-dark: #000000;
-    --calender-left: white;
-    --calender-right: #693a63;
-    --clock-bg: #ffffff;
-    --stopwatch-border: rgba(212, 0, 255, 0.3);
-    --stopwatch-color: rgb(75, 0, 130);
-    --stopwatch-shadow: rgba(75, 0, 130, 0.2);
-    --stopwatch-title-color: #000000;
-    --stopwatch-bg: rgba(0, 0, 0, 0.1);
-    --filter-icon: invert(10%) sepia(95%) saturate(9000%) hue-rotate(270deg) brightness(65%) contrast(130%);
-    --setting-box: var(--main-color);
 }
 
 html {
@@ -64,61 +146,64 @@ html {
 }
 
 body {
-  background: linear-gradient(135deg, var(--start-color), var(--end-color));
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
   display: flex;
   justify-self: center;
   align-items: center;
   min-height: 100vh;
-  color: var(--text-color);
+  color: var(--color-text);
 }
 
+/* ============================================
+   CLOCK STYLES
+   ============================================ */
 .clock-container,
-#calender-box,
-#stop-watch-main,
-#alarm-box-main {
-  border-radius: 50%;
+#calendarContainer,
+#stopwatchContainer,
+#alarmContainer {
+  border-radius: var(--radius-circle);
   backdrop-filter: blur(14px);
-  border-radius: 1.2rem;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-  padding: 2.5rem;
-  transition: backdrop-filter 0.5s;
+  border-radius: var(--radius-xxl);
+  box-shadow: var(--shadow-heavy);
+  padding: var(--spacing-xl);
+  transition: backdrop-filter var(--transition-medium);
 }
 
-#stop-watch-main {
-  border-radius: 50% !important;
+#stopwatchContainer {
+  border-radius: var(--radius-circle) !important;
   display: none;
 }
 
-#clock_box {
+#clockBox {
   font-size: 30px;
   padding: 8px 30px;
   height: 198px;
   width: 460px;
-  background-color: var(--clock-bg);
-  border: 5px solid var(--main-color-low);
-  transition: background 0.5s, border-color 0.5s;
-  border-radius: 1rem;
+  background-color: var(--color-clock-bg);
+  border: 5px solid var(--color-primary-low);
+  transition: background var(--transition-medium), border-color var(--transition-medium);
+  border-radius: var(--radius-xxl);
 }
 
-#clock_box h1 {
-  font-family: "Courier New", monospace;
+#clockBox h1 {
+  font-family: var(--font-family-primary);
   font-size: 2em;
 }
 
-#clock_box h1.clone {
-  font-family: "Courier New", Courier, monospace;
+#clockBox h1.colon {
+  font-family: var(--font-family-secondary);
   font-size: 2.6em;
   margin-bottom: 12px;
-  color: var(--main-color);
+  color: var(--color-primary);
 }
 
-#clock_box #time .am_pm {
-  font-family: "Courier New", monospace;
-  color: var(--main-color);
+#clockBox #time .amPm {
+  font-family: var(--font-family-primary);
+  color: var(--color-primary);
   font-size: 0.7em;
 }
 
-#clock_box #time,
+#clockBox #time,
 #weekdays {
   display: flex;
   justify-content: space-between;
@@ -126,282 +211,285 @@ body {
 }
 
 #hours,
-#min,
-#sec,
+#minutes,
+#seconds,
 #date,
 #month,
 #year,
-#temp {
-  font-family: "Courier New", monospace;
+#temperature {
+  font-family: var(--font-family-primary);
   padding: 0.7px;
-  background-color: var(--main-color-low);
-  color: var(--main-color);
+  background-color: var(--color-primary-low);
+  color: var(--color-primary);
 }
 
-.Data-Row {
-  font-family: "Courier New", monospace;
+.data-label {
+  font-family: var(--font-family-primary);
   font-size: 0.5em;
 }
 
-.day {
-  font-family: "Courier New", monospace;
-  color: var(--text-color-low);
+.weekday {
+  font-family: var(--font-family-primary);
+  color: var(--color-text-low);
   font-size: 0.7em;
 }
 
-.day.active-day {
+.weekday.active-day {
   opacity: 1;
   font-weight: bolder;
-  color: var(--main-color);
+  color: var(--color-primary);
 }
 
 .date-row {
-  color: var(--text-color);
-  margin-top: 5px;
+  color: var(--color-text);
+  margin-top: var(--spacing-xs);
   display: flex;
   justify-content: space-between;
   font-size: 0.9em;
 }
 
-/* theme style */
-
-/* theme link https: //codepen.io/jamiewilsonict/pen/LYKGjdb */
-
-.theme-switcher-grid {
-    bottom: 13px;
-    right: 45px;
-    display: grid;
-    grid-template-columns: repeat(54, 1px);
-    grid-template-rows: repeat(24, 1px);
-    gap: 0;
-    position: absolute;
-    background-color: var(--day-bg-color);
-    border-radius: 49px;
-    border: 1px solid var(--border-color-light);
-    cursor: pointer;
-    transition: background-color 0.8s ease, border-color 0.8s ease;
-    appearance: none;
-    padding: 0;
+/* ============================================
+   THEME TOGGLE STYLES
+   ============================================ */
+.theme-toggle {
+  bottom: 13px;
+  right: 45px;
+  display: grid;
+  grid-template-columns: repeat(54, 1px);
+  grid-template-rows: repeat(24, 1px);
+  gap: 0;
+  position: absolute;
+  background-color: var(--color-day-bg);
+  border-radius: 49px;
+  border: 1px solid var(--color-border-light);
+  cursor: pointer;
+  transition: background-color var(--transition-slow) ease, border-color var(--transition-slow) ease;
+  appearance: none;
+  padding: 0;
 }
 
 /* NIGHT THEME */
-.theme-switcher-grid.night-theme {
-    background-color: var(--night-bg-color);
-    border-color: var(--border-color-dark);
+.theme-toggle.night-theme {
+  background-color: var(--color-night-bg);
+  border-color: var(--color-border-dark);
 }
 
 .sun {
-    background-color: var(--sun-color);
-    grid-column: 3 / 23;
-    grid-row: 3 / 23;
-    border-radius: 50%;
-    transition: grid-column 0.8s ease, background-color 0.8s ease;
-    height: 20px;
+  background-color: var(--color-sun);
+  grid-column: 3 / 23;
+  grid-row: 3 / 23;
+  border-radius: var(--radius-circle);
+  transition: grid-column var(--transition-slow) ease, background-color var(--transition-slow) ease;
+  height: 20px;
 }
 
-.theme-switcher-grid.night-theme .sun {
-    grid-column: 33 / 53;
-    background-color: var(--moon-color);
+.theme-toggle.night-theme .sun {
+  grid-column: 33 / 53;
+  background-color: var(--color-moon);
 }
 
 .moon-overlay {
-    position: absolute;
-    border-radius: 50%;
-    transition: left 0.8s ease, background-color 0.8s ease;
-    z-index: 1;
-    background-color: var(--day-bg-color);
+  position: absolute;
+  border-radius: var(--radius-circle);
+  transition: left var(--transition-slow) ease, background-color var(--transition-slow) ease;
+  z-index: var(--z-low);
+  background-color: var(--color-day-bg);
 }
 
-.theme-switcher-grid.night-theme .moon-overlay {
-    display: block;
-    left: calc(28 / 54 * 100%);
-    top: calc(4 / 29 * 100%);
-    width: 18px;
-    height: 18px;
-    background-color: var(--night-bg-color);
+.theme-toggle.night-theme .moon-overlay {
+  display: block;
+  left: calc(28 / 54 * 100%);
+  top: calc(4 / 29 * 100%);
+  width: 18px;
+  height: 18px;
+  background-color: var(--color-night-bg);
 }
 
 .cloud-ball {
-    background-color: var(--cloud-color);
-    border-radius: 50%;
-    width: 9px;
-    height: 9px;
-    position: absolute;
-    transition: all 0.8s ease;
-    z-index: 2;
+  background-color: var(--color-cloud);
+  border-radius: var(--radius-circle);
+  width: 9px;
+  height: 9px;
+  position: absolute;
+  transition: all var(--transition-slow) ease;
+  z-index: var(--z-medium);
 }
 
 /* Positioning for clouds in day */
-#ball1 {
-    top: calc((8 / 24) * 100%);
-    left: calc((12 / 54) * 100%);
+#cloudBall1 {
+  top: calc((8 / 24) * 100%);
+  left: calc((12 / 54) * 100%);
 }
 
-#ball2 {
-    top: calc((8 / 24) * 100%);
-    left: calc((17 / 54) * 100%);
+#cloudBall2 {
+  top: calc((8 / 24) * 100%);
+  left: calc((17 / 54) * 100%);
 }
 
-#ball3 {
-    top: calc((8 / 24) * 100%);
-    left: calc((22 / 54) * 100%);
+#cloudBall3 {
+  top: calc((8 / 24) * 100%);
+  left: calc((22 / 54) * 100%);
 }
 
-#ball4 {
-    top: calc((6 / 24) * 100%);
-    left: calc((17 / 54) * 100%);
+#cloudBall4 {
+  top: calc((6 / 24) * 100%);
+  left: calc((17 / 54) * 100%);
 }
 
 /* Night cloud positions */
-.theme-switcher-grid.night-theme #ball1 {
-    top: calc((16 / 24) * 100%);
-    left: calc((16 / 54) * 100%);
-    width: 2px;
-    height: 2px;
+.theme-toggle.night-theme #cloudBall1 {
+  top: calc((16 / 24) * 100%);
+  left: calc((16 / 54) * 100%);
+  width: 2px;
+  height: 2px;
 }
 
-.theme-switcher-grid.night-theme #ball2 {
-    top: calc((3 / 24) * 100%);
-    left: calc((22 / 54) * 100%);
-    width: 2px;
-    height: 2px;
+.theme-toggle.night-theme #cloudBall2 {
+  top: calc((3 / 24) * 100%);
+  left: calc((22 / 54) * 100%);
+  width: 2px;
+  height: 2px;
 }
 
-.theme-switcher-grid.night-theme #ball3 {
-    top: calc((10 / 24) * 100%);
-    left: calc((29 / 54) * 100%);
-    width: 2px;
-    height: 2px;
+.theme-toggle.night-theme #cloudBall3 {
+  top: calc((10 / 24) * 100%);
+  left: calc((29 / 54) * 100%);
+  width: 2px;
+  height: 2px;
 }
 
-.theme-switcher-grid.night-theme #ball4 {
-    top: calc((5 / 24) * 100%);
-    left: calc((34 / 54) * 100%);
-    width: 2px;
-    height: 2px;
+.theme-toggle.night-theme #cloudBall4 {
+  top: calc((5 / 24) * 100%);
+  left: calc((34 / 54) * 100%);
+  width: 2px;
+  height: 2px;
 }
 
 .star {
-    background-color: var(--star-color);
-    width: 1px;
-    height: 1px;
-    position: absolute;
-    opacity: 0;
-    transition: opacity 0.8s ease;
+  background-color: var(--color-star);
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  opacity: 0;
+  transition: opacity var(--transition-slow) ease;
 }
 
 #star1 {
-    top: calc((7 / 24) * 100%);
-    left: calc((10 / 54) * 100%);
-    border-radius: 50%;
+  top: calc((7 / 24) * 100%);
+  left: calc((10 / 54) * 100%);
+  border-radius: var(--radius-circle);
 }
 
 #star2 {
-    top: calc((9 / 24) * 100%);
-    left: calc((16 / 54) * 100%);
-    border-radius: 50%;
+  top: calc((9 / 24) * 100%);
+  left: calc((16 / 54) * 100%);
+  border-radius: var(--radius-circle);
 }
 
 #star3 {
-    top: calc((13 / 24) * 100%);
-    left: calc((23 / 54) * 100%);
-    border-radius: 50%;
+  top: calc((13 / 24) * 100%);
+  left: calc((23 / 54) * 100%);
+  border-radius: var(--radius-circle);
 }
 
 #star4 {
-    top: calc((18 / 24) * 100%);
-    left: calc((29 / 54) * 100%);
-    border-radius: 50%;
+  top: calc((18 / 24) * 100%);
+  left: calc((29 / 54) * 100%);
+  border-radius: var(--radius-circle);
 }
 
 /* Stars appear at night */
-.theme-switcher-grid.night-theme #star1,
-.theme-switcher-grid.night-theme #star2,
-.theme-switcher-grid.night-theme #star3,
-.theme-switcher-grid.night-theme #star4 {
-    opacity: 1;
+.theme-toggle.night-theme #star1,
+.theme-toggle.night-theme #star2,
+.theme-toggle.night-theme #star3,
+.theme-toggle.night-theme #star4 {
+  opacity: 1;
 }
 
-/* calender style */
-#calender-box {
+/* ============================================
+   CALENDAR STYLES
+   ============================================ */
+#calendarContainer {
   display: none;
 }
 
-body #calender {
-  border-radius: 10px;
+#calendar {
+  border-radius: var(--radius-large);
   overflow: hidden;
   display: flex;
   width: 270px;
   height: 200px;
 }
 
-#left-c,
-#right-c {
-  padding: 10px;
+#calendarLeft,
+#calendarRight {
+  padding: var(--spacing-sm);
   flex-direction: column;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Courier New", monospace;
+  font-family: var(--font-family-primary);
 }
 
-#left-c {
+#calendarLeft {
   width: 55%;
   height: 100%;
-  background-color: var(--calender-left);
+  background-color: var(--color-calendar-left);
   color: var(--color-dark);
 }
 
-#left-c h1 {
+#calendarLeft h1 {
   font-size: 80px;
 }
 
-#left-c h2 {
+#calendarLeft h2 {
   font-size: 22px;
   font-weight: 900;
 }
 
-#right-c h4 {
-  font-family: "Courier New", monospace;
+#calendarRight h4 {
+  font-family: var(--font-family-primary);
   font-size: 20px;
 }
 
-#c-month {
+#calendarMonth {
   font-weight: 400 !important;
 }
 
-#right-c {
+#calendarRight {
   color: var(--color-light);
   width: 45%;
   height: 100%;
-  background-color: var(--calender-right);
+  background-color: var(--color-calendar-right);
 }
 
-#das {
+/* ============================================
+   SETTINGS PANEL STYLES
+   ============================================ */
+#settingsToggle {
   position: fixed;
-  bottom: 10px;
-  right: 15px;
-  z-index: 1000;
+  bottom: var(--spacing-sm);
+  right: var(--spacing-md);
+  z-index: var(--z-high);
   cursor: default;
 }
 
-#setting {
+#settingsPanel {
   position: absolute;
   background-color: transparent;
-  border: 2px solid var(--setting-box);
-  border-radius: 15px;
-  padding: 6px;
+  border: 2px solid var(--color-settings-border);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xs);
   bottom: 50px;
-  right: 10px;
-  z-index: 1000;
+  right: var(--spacing-sm);
+  z-index: var(--z-high);
   opacity: 0;
   visibility: hidden;
   transform: translateY(30px);
-  transition: opacity 0.3s ease-out, visibility 0.3s ease-out,
-    transform 0.3s ease-out;
+  transition: opacity var(--transition-fast) ease-out, visibility var(--transition-fast) ease-out, transform var(--transition-fast) ease-out;
 }
 
-#setting.active {
+#settingsPanel.active {
   opacity: 1;
   visibility: visible;
   transform: translateX(0);
@@ -411,44 +499,47 @@ body #calender {
   filter: var(--filter-icon);
 }
 
-#stop-watch-box {
+/* ============================================
+   STOPWATCH STYLES
+   ============================================ */
+#stopwatchBox {
   display: flex;
   align-items: center;
   align-content: space-around;
   flex-direction: column;
   justify-content: center;
-  border: 15px solid var(--stopwatch-border);
-  color: var(--stopwatch-color);
-  box-shadow: 0px 0px 25px 1px var(--stopwatch-shadow);
+  border: 15px solid var(--color-stopwatch-border);
+  color: var(--color-stopwatch);
+  box-shadow: 0px 0px 25px 1px var(--color-stopwatch-shadow);
   height: 310px;
   width: 310px;
-  border-radius: 50%;
-  background: var(--stopwatch-bg);
+  border-radius: var(--radius-circle);
+  background: var(--color-stopwatch-bg);
   font-size: 20px;
 }
 
-.timerClass {
+.timer-btn {
   background-color: transparent;
 }
 
-#stHeading {
+#stopwatchHeading {
   font-size: 1.8rem;
   position: relative;
+}
 
-  &::before {
-    content: attr(data-xtra);
-    position: absolute;
-    color: var(--stopwatch-title-color);
-    border-right: 3px solid;
-    overflow: hidden;
-    white-space: nowrap;
-    filter: drop-shadow(0 0 10px var(--stopwatch-color))
-      drop-shadow(0 0 10px var(--stopwatch-color));
-    animation: typing 4s linear infinite;
-  }
+#stopwatchHeading::before {
+  content: attr(data-extra);
+  position: absolute;
+  color: var(--color-stopwatch-title);
+  border-right: 3px solid;
+  overflow: hidden;
+  white-space: nowrap;
+  filter: drop-shadow(0 0 10px var(--color-stopwatch)) drop-shadow(0 0 10px var(--color-stopwatch));
+  animation: typing 4s linear infinite;
 }
 
 @keyframes typing {
+
   0%,
   100% {
     width: 0%;
@@ -463,41 +554,41 @@ body #calender {
 .display {
   font-size: 2.5rem;
   font-weight: bold;
-  margin: 20px 0;
-  font-family: "Courier New", monospace;
+  margin: var(--spacing-lg) 0;
+  font-family: var(--font-family-primary);
   background: rgba(0, 0, 0, 0.3);
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-large);
   letter-spacing: 3px;
 }
 
 button {
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-medium);
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all var(--transition-fast);
   gap: 8px;
   padding: 2px 5px;
 }
 
 .btn-start {
-  background: linear-gradient(to right, #00b09b, #96c93d);
+  background: var(--gradient-start);
   color: var(--color-light);
 }
 
 .btn-pause {
-  background: linear-gradient(to right, #ff5e62, #ff9966);
+  background: var(--gradient-pause);
   color: var(--color-light);
 }
 
 .btn-reset {
-  background: linear-gradient(to right, #8e2de2, #4a00e0);
+  background: var(--gradient-reset);
   color: var(--color-light);
 }
 
 button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-light);
 }
 
 button:active {
@@ -510,61 +601,61 @@ button:disabled {
   transform: none;
 }
 
-.time-container {
+/* ============================================
+   TIME INFO CONTAINER STYLES
+   ============================================ */
+.time-info-container {
   display: none;
-}
-
-.time-container {
   position: absolute;
   right: 88px;
   bottom: 45px;
-  background-color: var(--clock-bg);
-  border-radius: 15px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  padding: 20px;
+  background-color: var(--color-clock-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-medium);
+  padding: var(--spacing-lg);
   width: 280px;
-  border-top: 6px solid var(--main-color);
-  transition: opacity 0.3s ease-out, visibility 0.3s ease-out,
-    transform 0.3s ease-out;
+  border-top: 6px solid var(--color-primary);
+  transition: opacity var(--transition-fast) ease-out, visibility var(--transition-fast) ease-out, transform var(--transition-fast) ease-out;
 }
 
-.time-item {
+.time-info-item {
   display: flex;
-
   justify-content: space-between;
   align-items: center;
-  padding: 5px 0;
-  border-bottom: 1px solid var(--text-color-low);
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid var(--color-text-low);
 }
 
-.time-item:last-child {
+.time-info-item:last-child {
   border-bottom: none;
 }
 
-.label {
+.info-label {
   font-weight: 900;
-  color: var(--text-color);
+  color: var(--color-text);
   font-size: 0.9em;
 }
 
-.value {
+.info-value {
   font-weight: 700;
   font-size: 0.9em;
-  padding: 5px 12px;
-  border-radius: 6px;
+  padding: var(--spacing-xs) 12px;
+  border-radius: var(--radius-small);
   min-width: 80px;
   text-align: center;
 }
 
 .time-value,
 .day-value {
-  color: var(--main-color) !important;
-  background-color: var(--main-color-low) !important;
+  color: var(--color-primary) !important;
+  background-color: var(--color-primary-low) !important;
   border: 1px solid var(--color-light);
 }
 
-/* alarm setting*/
-#alarm-box-main {
+/* ============================================
+   ALARM STYLES
+   ============================================ */
+#alarmContainer {
   position: absolute;
   right: 88px;
   bottom: 45px;
@@ -573,22 +664,20 @@ button:disabled {
 }
 
 .alarm-box {
-  /* background: rgba(255, 255, 255, 0.2); */
-  background: var(--clock-bg);
-  padding: 15px;
-  border-radius: 15px;
+  background: var(--color-clock-bg);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-xl);
   width: 200px;
   backdrop-filter: blur(12px);
-  /* border: 1px solid rgba(255, 255, 255, 0.3); */
-  border: 1px solid var(--stopwatch-border);
-  box-shadow: 0 8px 25px var(--stopwatch-shadow);
+  border: 1px solid var(--color-stopwatch-border);
+  box-shadow: 0 8px 25px var(--color-stopwatch-shadow);
   animation: fadeIn 0.5s ease;
 }
 
-#alarm-h2 {
+#alarmHeading {
   text-align: center;
-  margin-bottom: 20px;
-  color: var(--text-color);
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text);
   font-weight: bold;
 }
 
@@ -596,13 +685,12 @@ button:disabled {
   width: 100%;
   padding: 12px;
   font-size: 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-medium);
   border: none;
   outline: none;
-  margin-bottom: 15px;
-  /* background: rgba(255, 255, 255, 0.3); */
-  background: var(--main-color-low);
-  color: var(--main-color);
+  margin-bottom: var(--spacing-md);
+  background: var(--color-primary-low);
+  color: var(--color-primary);
   font-weight: bold;
   backdrop-filter: blur(4px);
 }
@@ -612,34 +700,22 @@ button:disabled {
   padding: 12px;
   font-size: 16px;
   border: none;
-  background: var(--alarm-button);
+  background: var(--color-alarm-btn);
   color: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius-medium);
   cursor: pointer;
   font-weight: bold;
   transition: 0.25s;
 }
 
 #setAlarmBtn:hover {
-  background: var(--alarm-button-hover);
+  background: var(--color-alarm-btn-hover);
   transform: scale(1.02);
 }
 
 .alarms {
-  margin-top: 20px;
-  color: var(--text-color);
-}
-
-.alarm-item {
-  background: rgba(231, 36, 36, 0.3);
-  padding: 10px;
-  margin-bottom: 8px;
-  border-radius: 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 600;
-  backdrop-filter: blur(5px);
+  margin-top: var(--spacing-lg);
+  color: var(--color-text);
 }
 
 @keyframes fadeIn {
@@ -655,15 +731,15 @@ button:disabled {
 }
 
 #alarmsList {
-  margin-top: 10px;
+  margin-top: var(--spacing-sm);
 }
 
 #alarmsList li {
   list-style: none;
-  background: var(--alarm-item-bg);
-  padding: 10px 12px;
-  margin-bottom: 10px;
-  border-radius: 10px;
+  background: var(--color-alarm-item-bg);
+  padding: var(--spacing-sm) 12px;
+  margin-bottom: var(--spacing-sm);
+  border-radius: var(--radius-large);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -671,12 +747,12 @@ button:disabled {
   color: #fff;
   backdrop-filter: blur(6px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: 0.3s;
+  transition: var(--transition-fast);
   cursor: default;
 }
 
 #alarmsList li:hover {
-  background: var(--alarm-item-hover);
+  background: var(--color-alarm-item-hover);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
