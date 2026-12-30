@@ -1,115 +1,144 @@
-// GLOBAL VARIABLES-----------------
+// TimeVerse — clock, calendar, stopwatch, alarm and time info.
+// Plain vanilla JavaScript, no libraries.
 
-let is24HourFormat = false;
-let isClockActive = true;
-let isAlarmVisible = true;
-let isTimeInfoVisible = true;
-let isStopwatchVisible = true;
+// ---------------------------------------------------------------------------
+// State (theme and time-format preferences survive a reload via localStorage)
+// ---------------------------------------------------------------------------
 
-// Timer variables
-let [seconds, minutes, hours] = [0, 0, 0];
-let timerInterval = null;
+const storage = {
+  get(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      // Private browsing etc. — preferences just won't persist.
+    }
+  },
+};
 
-// Alarm variables
-let alarmsArray = [];
+let is24HourFormat = storage.get("timeverse-format") === "24";
+let isClockView = true; // true: clock, false: calendar
+let isAlarmOpen = false;
+let isTimeInfoOpen = false;
+let isStopwatchOpen = false;
 
-// CLOCK FUNCTIONS-------------------
+// ---------------------------------------------------------------------------
+// Element references
+// ---------------------------------------------------------------------------
+
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+const amEl = document.getElementById("am");
+const pmEl = document.getElementById("pm");
+const weekdayEls = document.querySelectorAll(".weekday");
+const dateEl = document.getElementById("date");
+const monthEl = document.getElementById("month");
+const yearEl = document.getElementById("year");
+
+const clockDisplay = document.querySelector(".clock-container");
+const calendarDisplay = document.getElementById("calendarContainer");
+const stopwatchContainer = document.getElementById("stopwatchContainer");
+const alarmContainer = document.getElementById("alarmContainer");
+const timeInfoContainer = document.getElementById("timeInfoContainer");
+
+const pad2 = (value) => value.toString().padStart(2, "0");
+
+// ---------------------------------------------------------------------------
+// Clock
+// ---------------------------------------------------------------------------
 
 function updateClock() {
   const now = new Date();
   const hour24 = now.getHours();
-  let min = now.getMinutes().toString().padStart(2, 0);
-  let sec = now.getSeconds().toString().padStart(2, 0);
 
   let displayHour = hour24;
   let isPm = false;
-
   if (!is24HourFormat) {
     isPm = hour24 >= 12;
-    displayHour = hour24 % 12;
-    if (displayHour === 0) {
-      displayHour = 12;
-    }
+    displayHour = hour24 % 12 || 12;
   }
 
-  document.getElementById("hours").textContent = displayHour
-    .toString()
-    .padStart(2, 0);
-  document.getElementById("minutes").textContent = min;
-  document.getElementById("seconds").textContent = sec;
-
-  // AM/PM display
-  const amElement = document.getElementById("am");
-  const pmElement = document.getElementById("pm");
-
-  // End of day calculation for 24-hour format
-  const endOfDay = new Date(now);
-  endOfDay.setHours(23, 59, 59, 999);
-  const dayLeftMs = endOfDay - now;
-  const dayHours = Math.floor(dayLeftMs / (1000 * 60 * 60))
-    .toString()
-    .padStart(2, 0);
-  const dayMinutes = Math.floor((dayLeftMs % (1000 * 60 * 60)) / (1000 * 60))
-    .toString()
-    .padStart(2, 0);
+  hoursEl.textContent = pad2(displayHour);
+  minutesEl.textContent = pad2(now.getMinutes());
+  secondsEl.textContent = pad2(now.getSeconds());
 
   if (is24HourFormat) {
-    if (amElement && pmElement) {
-      pmElement.innerText = `M${dayMinutes}`;
-      amElement.innerText = `H${dayHours}`;
-      amElement.style.opacity = "0.8";
-      pmElement.style.opacity = "0.8";
-    }
+    // In 24-hour mode the AM/PM slots show the hours and minutes
+    // remaining until the end of the day.
+    const endOfDay = new Date(now);
+    endOfDay.setHours(23, 59, 59, 999);
+    const leftMs = endOfDay - now;
+    amEl.textContent = `H${pad2(Math.floor(leftMs / 3_600_000))}`;
+    pmEl.textContent = `M${pad2(Math.floor((leftMs % 3_600_000) / 60_000))}`;
+    amEl.style.opacity = "0.8";
+    pmEl.style.opacity = "0.8";
   } else {
-    if (amElement && pmElement) {
-      amElement.innerText = "AM";
-      pmElement.innerText = `PM`;
-      amElement.style.opacity = isPm ? "0.3" : "1";
-      pmElement.style.opacity = isPm ? "1" : "0.3";
-    }
+    amEl.textContent = "AM";
+    pmEl.textContent = "PM";
+    amEl.style.opacity = isPm ? "0.3" : "1";
+    pmEl.style.opacity = isPm ? "1" : "0.3";
   }
 
-  // Weekday highlight
   const dayIndex = now.getDay();
-  const days = document.querySelectorAll(".weekday");
-  days.forEach((day, index) => {
+  weekdayEls.forEach((day, index) => {
     day.classList.toggle("active-day", index === dayIndex);
   });
 
-  // Date display
-  document.getElementById("date").textContent = now
-    .getDate()
-    .toString()
-    .padStart(2, 0);
-  document.getElementById("month").textContent = now.getMonth() + 1;
-  document.getElementById("year").textContent = now.getFullYear();
+  dateEl.textContent = pad2(now.getDate());
+  monthEl.textContent = pad2(now.getMonth() + 1);
+  yearEl.textContent = now.getFullYear();
 }
 
-// THEME TOGGLE-------------------
+// ---------------------------------------------------------------------------
+// Theme toggle (dark by default, light theme is remembered)
+// ---------------------------------------------------------------------------
 
 const themeToggle = document.getElementById("themeToggle");
 
+function applyTheme(isLight) {
+  document.body.classList.toggle("light-theme", isLight);
+  themeToggle.classList.toggle("night-theme", isLight);
+}
+
+applyTheme(storage.get("timeverse-theme") === "light");
+
 themeToggle.addEventListener("click", function () {
-  document.body.classList.toggle("light-theme");
-  this.classList.toggle("night-theme");
+  const isLight = !document.body.classList.contains("light-theme");
+  applyTheme(isLight);
+  storage.set("timeverse-theme", isLight ? "light" : "dark");
 });
 
-// TIME FORMAT TOGGLE-------------------
+// ---------------------------------------------------------------------------
+// 12-hour / 24-hour format toggle
+// ---------------------------------------------------------------------------
 
 const toggleFormatBtn = document.getElementById("toggleFormat");
 const formatIcon = document.getElementById("formatIcon");
-const icon12 = "img/12.png";
-const icon24 = "img/24.png";
 
-if (toggleFormatBtn) {
-  toggleFormatBtn.addEventListener("click", function () {
-    is24HourFormat = !is24HourFormat;
-    formatIcon.src = is24HourFormat ? icon12 : icon24;
-    updateClock();
-  });
+function applyFormatIcon() {
+  // The icon shows the format you switch to.
+  formatIcon.src = is24HourFormat ? "img/12.png" : "img/24.png";
 }
 
-// SETTINGS PANEL TOGGLE-------------------
+applyFormatIcon();
+
+toggleFormatBtn.addEventListener("click", function () {
+  is24HourFormat = !is24HourFormat;
+  storage.set("timeverse-format", is24HourFormat ? "24" : "12");
+  applyFormatIcon();
+  updateClock();
+});
+
+// ---------------------------------------------------------------------------
+// Settings panel + fullscreen
+// ---------------------------------------------------------------------------
 
 const settingsToggle = document.getElementById("settingsToggle");
 const settingsPanel = document.getElementById("settingsPanel");
@@ -118,22 +147,20 @@ settingsToggle.addEventListener("click", function () {
   settingsPanel.classList.toggle("active");
 });
 
-// FULLSCREEN TOGGLE-------------------
-
-function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen();
-  } else {
-    if (document.exitFullscreen) {
-      document.exitFullscreen();
+document
+  .getElementById("toggleFullscreenBtn")
+  .addEventListener("click", function () {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      // Some mobile browsers reject fullscreen — fail quietly.
+      document.documentElement.requestFullscreen().catch(() => {});
     }
-  }
-}
+  });
 
-const fullscreenBtn = document.getElementById("toggleFullscreenBtn");
-fullscreenBtn.addEventListener("click", toggleFullscreen);
-
-// CALENDAR FUNCTIONS-------------------
+// ---------------------------------------------------------------------------
+// Calendar
+// ---------------------------------------------------------------------------
 
 const daysOfWeek = [
   "Sunday",
@@ -161,122 +188,115 @@ const monthsOfYear = [
 
 function updateCalendar() {
   const today = new Date();
-  const dayIndex = today.getDay();
-  document.getElementById("calendarDay").innerText = daysOfWeek[dayIndex];
-  document.getElementById("calendarDate").innerText = today.getDate();
-  document.getElementById("calendarMonth").innerText =
+  document.getElementById("calendarDay").textContent =
+    daysOfWeek[today.getDay()];
+  document.getElementById("calendarDate").textContent = today.getDate();
+  document.getElementById("calendarMonth").textContent =
     monthsOfYear[today.getMonth()];
-  document.getElementById("calendarYear").innerText = today.getFullYear();
+  document.getElementById("calendarYear").textContent = today.getFullYear();
 }
 
-// VIEW TOGGLE (CLOCK/CALENDAR)-------------------
+// ---------------------------------------------------------------------------
+// View toggle (clock / calendar)
+// ---------------------------------------------------------------------------
 
 const toggleViewBtn = document.getElementById("toggleViewBtn");
 const toggleViewIcon = document.getElementById("toggleViewIcon");
-const clockDisplay = document.querySelector(".clock-container");
-const calendarDisplay = document.getElementById("calendarContainer");
-const clockIcon = "img/digital-clock.png";
-const calendarIcon = "img/calendar-line.png";
 
 toggleViewBtn.addEventListener("click", function () {
-  isClockActive = !isClockActive;
+  isClockView = !isClockView;
 
-  if (isClockActive) {
-    clockDisplay.style.display = "block";
-    calendarDisplay.style.display = "none";
-    toggleViewIcon.src = calendarIcon;
-  } else {
-    clockDisplay.style.display = "none";
-    calendarDisplay.style.display = "block";
-    toggleViewIcon.src = clockIcon;
-  }
+  clockDisplay.style.display = isClockView ? "block" : "none";
+  calendarDisplay.style.display = isClockView ? "none" : "block";
+  toggleViewIcon.src = isClockView
+    ? "img/calendar-line.png"
+    : "img/digital-clock.png";
 
-  // Hide stopwatch when switching views
+  // Switching views always leaves the stopwatch.
   stopwatchContainer.style.display = "none";
-  isStopwatchVisible = false;
+  isStopwatchOpen = false;
 });
 
-// STOPWATCH FUNCTIONS-------------------
+// ---------------------------------------------------------------------------
+// Stopwatch (timestamp-based, so it does not drift)
+// ---------------------------------------------------------------------------
 
 const timerDisplay = document.getElementById("timerDisplay");
 const startTimerBtn = document.getElementById("startTimerBtn");
 const pauseTimerBtn = document.getElementById("pauseTimerBtn");
 const resetTimerBtn = document.getElementById("resetTimerBtn");
 
-function stopwatchTick() {
-  seconds++;
-  if (seconds == 60) {
-    seconds = 0;
-    minutes++;
-    if (minutes == 60) {
-      minutes = 0;
-      hours++;
-    }
-  }
-  let h = hours < 10 ? "0" + hours : hours;
-  let m = minutes < 10 ? "0" + minutes : minutes;
-  let s = seconds < 10 ? "0" + seconds : seconds;
-  timerDisplay.innerHTML = `${h}:${m}:${s}`;
+let stopwatchElapsedMs = 0; // time banked before the current run
+let stopwatchStartedAt = null; // Date.now() of the current run, null if paused
+let stopwatchInterval = null;
+
+function renderStopwatch() {
+  const totalSeconds = Math.floor(
+    (stopwatchElapsedMs +
+      (stopwatchStartedAt === null ? 0 : Date.now() - stopwatchStartedAt)) /
+      1000
+  );
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+  timerDisplay.textContent = `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
 }
 
-function startStopwatch() {
-  if (timerInterval !== null) {
-    clearInterval(timerInterval);
-  }
-  timerInterval = setInterval(stopwatchTick, 1000);
+function setStopwatchButtons(running) {
+  startTimerBtn.disabled = running;
+  startTimerBtn.style.opacity = running ? 0.5 : 1;
+  pauseTimerBtn.disabled = !running;
+  pauseTimerBtn.style.opacity = running ? 1 : 0.5;
 }
 
 startTimerBtn.addEventListener("click", function () {
-  startStopwatch();
-  startTimerBtn.disabled = true;
-  startTimerBtn.style.opacity = 0.5;
-  pauseTimerBtn.disabled = false;
-  pauseTimerBtn.style.opacity = 1;
+  if (stopwatchStartedAt !== null) return;
+  stopwatchStartedAt = Date.now();
+  stopwatchInterval = setInterval(renderStopwatch, 250);
+  renderStopwatch();
+  setStopwatchButtons(true);
 });
 
 pauseTimerBtn.addEventListener("click", function () {
-  clearInterval(timerInterval);
-  pauseTimerBtn.disabled = true;
-  startTimerBtn.disabled = false;
-  startTimerBtn.style.opacity = 1;
-  pauseTimerBtn.style.opacity = 0.5;
+  if (stopwatchStartedAt === null) return;
+  stopwatchElapsedMs += Date.now() - stopwatchStartedAt;
+  stopwatchStartedAt = null;
+  clearInterval(stopwatchInterval);
+  renderStopwatch();
+  setStopwatchButtons(false);
 });
 
 resetTimerBtn.addEventListener("click", function () {
-  clearInterval(timerInterval);
-  [seconds, minutes, hours] = [0, 0, 0];
-  timerDisplay.innerHTML = "00:00:00";
-  pauseTimerBtn.disabled = false;
+  clearInterval(stopwatchInterval);
+  stopwatchElapsedMs = 0;
+  stopwatchStartedAt = null;
+  renderStopwatch();
   startTimerBtn.disabled = false;
   startTimerBtn.style.opacity = 1;
+  pauseTimerBtn.disabled = false;
   pauseTimerBtn.style.opacity = 1;
 });
 
-// STOPWATCH TOGGLE-------------------
+// Stopwatch view toggle
+document
+  .getElementById("toggleStopwatchBtn")
+  .addEventListener("click", function () {
+    isStopwatchOpen = !isStopwatchOpen;
 
-const toggleStopwatchBtn = document.getElementById("toggleStopwatchBtn");
-const stopwatchContainer = document.getElementById("stopwatchContainer");
-
-function toggleStopwatch() {
-  isStopwatchVisible = !isStopwatchVisible;
-
-  if (isStopwatchVisible) {
-    stopwatchContainer.style.display = "block";
-    clockDisplay.style.display = "none";
-    calendarDisplay.style.display = "none";
-  } else {
-    stopwatchContainer.style.display = "none";
-    if (isClockActive) {
-      clockDisplay.style.display = "block";
+    if (isStopwatchOpen) {
+      stopwatchContainer.style.display = "block";
+      clockDisplay.style.display = "none";
+      calendarDisplay.style.display = "none";
     } else {
-      calendarDisplay.style.display = "block";
+      stopwatchContainer.style.display = "none";
+      clockDisplay.style.display = isClockView ? "block" : "none";
+      calendarDisplay.style.display = isClockView ? "none" : "block";
     }
-  }
-}
+  });
 
-toggleStopwatchBtn.addEventListener("click", toggleStopwatch);
-
-// TIME INFO FUNCTIONS-------------------
+// ---------------------------------------------------------------------------
+// Time info panel (auto-hides after 8 seconds)
+// ---------------------------------------------------------------------------
 
 const endDayElement = document.getElementById("endDay");
 const endWeekElement = document.getElementById("endWeek");
@@ -286,145 +306,143 @@ const endYearElement = document.getElementById("endYear");
 function updateTimeInfo() {
   const now = new Date();
 
-  // End of day
   const endOfDay = new Date(now);
   endOfDay.setHours(23, 59, 59, 999);
   const dayLeftMs = endOfDay - now;
-  const dayHours = Math.floor(dayLeftMs / (1000 * 60 * 60))
-    .toString()
-    .padStart(2, 0);
-  const dayMinutes = Math.floor((dayLeftMs % (1000 * 60 * 60)) / (1000 * 60))
-    .toString()
-    .padStart(2, 0);
-  const daySec = Math.floor((dayLeftMs % (1000 * 60)) / 1000)
-    .toString()
-    .padStart(2, 0);
-  endDayElement.innerText = `${dayHours} : ${dayMinutes} : ${daySec}`;
+  endDayElement.textContent =
+    `${pad2(Math.floor(dayLeftMs / 3_600_000))} : ` +
+    `${pad2(Math.floor((dayLeftMs % 3_600_000) / 60_000))} : ` +
+    `${pad2(Math.floor((dayLeftMs % 60_000) / 1000))}`;
 
-  // End of week (days to Friday)
-  const today = now.getDay();
-  const weekend = 5; // Friday
-  const daysToFriday = (weekend - today + 7) % 7;
-  endWeekElement.innerText = daysToFriday;
+  // Days left until Friday (the weekend here).
+  endWeekElement.textContent = (5 - now.getDay() + 7) % 7;
 
-  // End of month
   const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
   endOfMonth.setHours(23, 59, 59, 999);
-  const monthLeftMs = endOfMonth - now;
-  const monthDays = Math.floor(monthLeftMs / (1000 * 60 * 60 * 24));
-  endMonthElement.innerText = `${monthDays} day`;
+  endMonthElement.textContent =
+    `${Math.floor((endOfMonth - now) / 86_400_000)} day`;
 
-  // End of year
   const endOfYear = new Date(now.getFullYear(), 11, 31);
   endOfYear.setHours(23, 59, 59, 999);
-  const yearLeftMs = endOfYear - now;
-  const yearDays = Math.floor(yearLeftMs / (1000 * 60 * 60 * 24));
-  endYearElement.innerText = `${yearDays} day`;
+  endYearElement.textContent =
+    `${Math.floor((endOfYear - now) / 86_400_000)} day`;
 }
 
-// TIME INFO TOGGLE-------------------
+let timeInfoHideTimeout = null;
 
-const toggleTimeInfoBtn = document.getElementById("toggleTimeInfoBtn");
-const timeInfoContainer = document.getElementById("timeInfoContainer");
-let timeInfoHideTimeout;
+function closeTimeInfo() {
+  timeInfoContainer.style.display = "none";
+  isTimeInfoOpen = false;
+  clearTimeout(timeInfoHideTimeout);
+}
 
-toggleTimeInfoBtn.addEventListener("click", function () {
-  isTimeInfoVisible = !isTimeInfoVisible;
-
-  if (isTimeInfoVisible) {
-    timeInfoContainer.style.display = "none";
-    clearInterval(updateTimeInfo);
-  } else {
-    timeInfoContainer.style.display = "block";
-
-    // Hide alarm if visible
-    if (!isAlarmVisible) {
-      alarmContainer.style.display = "none";
-      isAlarmVisible = true;
-      clearTimeout(alarmHideTimeout);
+document
+  .getElementById("toggleTimeInfoBtn")
+  .addEventListener("click", function () {
+    if (isTimeInfoOpen) {
+      closeTimeInfo();
+      return;
     }
+    closeAlarm();
+    updateTimeInfo();
+    timeInfoContainer.style.display = "block";
+    isTimeInfoOpen = true;
+    timeInfoHideTimeout = setTimeout(closeTimeInfo, 8000);
+  });
 
-    // Auto-hide after 8 seconds
-    timeInfoHideTimeout = setTimeout(() => {
-      timeInfoContainer.style.display = "none";
-      isTimeInfoVisible = true;
-    }, 8000);
-  }
-});
-
-// ALARM FUNCTIONS-------------------
+// ---------------------------------------------------------------------------
+// Alarm panel (auto-hides after 10 seconds) and alarms
+// ---------------------------------------------------------------------------
 
 const alarmTimeInput = document.getElementById("alarmTimeInput");
 const alarmsList = document.getElementById("alarmsList");
 const setAlarmBtn = document.getElementById("setAlarmBtn");
+const alarmSound = document.getElementById("alarmSound");
 
-alarmTimeInput.addEventListener("change", function () {
-  let alarmTime = this.value;
-  if (!alarmTime) return;
+// Each alarm: { time: "HH:MM", element: <li> }
+const alarms = [];
 
-  let li = document.createElement("li");
-  li.textContent = alarmTime;
-  alarmsArray.push({ time: alarmTime, element: li });
-  alarmsList.appendChild(li);
-});
+function removeAlarm(alarm) {
+  const index = alarms.indexOf(alarm);
+  if (index !== -1) alarms.splice(index, 1);
+  alarm.element.remove();
+}
 
-setAlarmBtn.addEventListener("click", function () {
+function addAlarm() {
+  const time = alarmTimeInput.value;
+  if (!time) return;
+  if (alarms.some((alarm) => alarm.time === time)) {
+    alarmTimeInput.value = "";
+    return; // already set — no duplicates
+  }
+
+  const item = document.createElement("li");
+  const label = document.createElement("span");
+  label.textContent = time;
+  const removeBtn = document.createElement("button");
+  removeBtn.type = "button";
+  removeBtn.className = "alarm-remove-btn";
+  removeBtn.textContent = "×";
+  removeBtn.setAttribute("aria-label", `Remove alarm at ${time}`);
+
+  const alarm = { time, element: item };
+  removeBtn.addEventListener("click", () => removeAlarm(alarm));
+
+  item.append(label, removeBtn);
+  alarmsList.appendChild(item);
+  alarms.push(alarm);
   alarmTimeInput.value = "";
+}
+
+setAlarmBtn.addEventListener("click", addAlarm);
+alarmTimeInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") addAlarm();
 });
 
 function checkAlarms() {
-  let now = new Date();
-  let h = now.getHours().toString().padStart(2, "0");
-  let m = now.getMinutes().toString().padStart(2, "0");
-  let currentTime = `${h}:${m}`;
+  const now = new Date();
+  const currentTime = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
 
-  alarmsArray.forEach((alarm, index) => {
-    if (alarm.time === currentTime) {
-      document.getElementById("alarmSound").play();
-      alarmsArray.splice(index, 1);
-      alarmsList.removeChild(alarm.element);
-    }
+  // Collect first, then remove — never mutate the list while iterating it.
+  const due = alarms.filter((alarm) => alarm.time === currentTime);
+  if (due.length === 0) return;
+
+  due.forEach(removeAlarm);
+  alarmSound.currentTime = 0;
+  alarmSound.play().catch(() => {
+    // Browsers may block sound before the user interacts with the page.
   });
 }
 
-// ALARM TOGGLE-------------------
+let alarmHideTimeout = null;
 
-const toggleAlarmBtn = document.getElementById("toggleAlarmBtn");
-const alarmContainer = document.getElementById("alarmContainer");
-let alarmHideTimeout;
+function closeAlarm() {
+  alarmContainer.style.display = "none";
+  isAlarmOpen = false;
+  clearTimeout(alarmHideTimeout);
+}
 
-toggleAlarmBtn.addEventListener("click", function () {
-  if (isAlarmVisible) {
-    alarmContainer.style.display = "block";
-    isAlarmVisible = false;
-
-    // Hide time info if visible
-    if (!isTimeInfoVisible) {
-      timeInfoContainer.style.display = "none";
-      isTimeInfoVisible = true;
-      clearInterval(updateTimeInfo);
+document
+  .getElementById("toggleAlarmBtn")
+  .addEventListener("click", function () {
+    if (isAlarmOpen) {
+      closeAlarm();
+      return;
     }
+    closeTimeInfo();
+    alarmContainer.style.display = "block";
+    isAlarmOpen = true;
+    alarmHideTimeout = setTimeout(closeAlarm, 10000);
+  });
 
-    // Auto-hide after 10 seconds
-    alarmHideTimeout = setTimeout(() => {
-      alarmContainer.style.display = "none";
-      isAlarmVisible = true;
-    }, 10000);
-  } else {
-    alarmContainer.style.display = "none";
-    isAlarmVisible = true;
-    clearTimeout(alarmHideTimeout);
-  }
-});
+// ---------------------------------------------------------------------------
+// Start
+// ---------------------------------------------------------------------------
 
-// INITIALIZATION & INTERVALS-------------------
-
-// Initial updates
 updateClock();
 updateCalendar();
 updateTimeInfo();
 
-// Set intervals
 setInterval(updateClock, 1000);
 setInterval(updateTimeInfo, 1000);
 setInterval(checkAlarms, 1000);

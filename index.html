@@ -4,7 +4,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="TimeVerse — a digital clock with calendar, stopwatch, alarm and dark/light themes, built with plain HTML, CSS and JavaScript." />
+    <meta name="theme-color" content="#1a1a2e" />
     <title>TimeVerse</title>
+    <link rel="icon" type="image/png" href="img/time.png" />
     <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -35,22 +39,21 @@
                 <span><span id="date">00</span><span class="data-label"> DATE</span></span>
                 <span><span id="month">00</span><span class="data-label"> MONTH</span></span>
                 <span><span id="year">0000</span><span class="data-label"> YEAR</span></span>
-                <span><span class="data-label">TEMP </span><span id="temperature">00°C</span></span>
             </div>
         </div>
     </div>
 
-    <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-        <div class="sun"></div>
-        <div class="moon-overlay"></div>
-        <div class="cloud-ball" id="cloudBall1"></div>
-        <div class="cloud-ball" id="cloudBall2"></div>
-        <div class="cloud-ball" id="cloudBall3"></div>
-        <div class="cloud-ball" id="cloudBall4"></div>
-        <div class="star" id="star1"></div>
-        <div class="star" id="star2"></div>
-        <div class="star" id="star3"></div>
-        <div class="star" id="star4"></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+        <span class="sun"></span>
+        <span class="moon-overlay"></span>
+        <span class="cloud-ball" id="cloudBall1"></span>
+        <span class="cloud-ball" id="cloudBall2"></span>
+        <span class="cloud-ball" id="cloudBall3"></span>
+        <span class="cloud-ball" id="cloudBall4"></span>
+        <span class="star" id="star1"></span>
+        <span class="star" id="star2"></span>
+        <span class="star" id="star3"></span>
+        <span class="star" id="star4"></span>
     </button>
 
     <div id="calendarContainer">
@@ -72,14 +75,14 @@
                 <h1 id="stopwatchHeading" data-extra="&clubs; Stop Watch &clubs;">&clubs; Stop Watch &clubs;</h1>
                 <div id="timerDisplay" class="display">00:00:00</div>
                 <div id="timerControls">
-                    <button class="timer-btn btn-pause" id="pauseTimerBtn">
-                        <span class="icon"><img src="img/stop-circle-line.png" alt="Pause" /></span>
+                    <button type="button" class="timer-btn btn-pause" id="pauseTimerBtn" aria-label="Pause stopwatch">
+                        <span class="icon"><img src="img/stop-circle-line.png" alt="" /></span>
                     </button>
-                    <button class="timer-btn btn-start" id="startTimerBtn">
-                        <span class="icon"><img src="img/play-circle-line.png" alt="Start" /></span>
+                    <button type="button" class="timer-btn btn-start" id="startTimerBtn" aria-label="Start stopwatch">
+                        <span class="icon"><img src="img/play-circle-line.png" alt="" /></span>
                     </button>
-                    <button class="timer-btn btn-reset" id="resetTimerBtn">
-                        <span class="icon"><img src="img/refresh-line.png" alt="Reset" /></span>
+                    <button type="button" class="timer-btn btn-reset" id="resetTimerBtn" aria-label="Reset stopwatch">
+                        <span class="icon"><img src="img/refresh-line.png" alt="" /></span>
                     </button>
                 </div>
             </div>
@@ -89,33 +92,51 @@
     <div id="alarmContainer">
         <div class="alarm-box">
             <h2 id="alarmHeading">Alarm Clock</h2>
+            <label class="visually-hidden" for="alarmTimeInput">Alarm time</label>
             <input type="time" id="alarmTimeInput">
-            <button id="setAlarmBtn">Set Alarm</button>
+            <button type="button" id="setAlarmBtn">Set Alarm</button>
 
             <div class="alarms">
-                <div id="alarmsList"></div>
-                <audio id="alarmSound" src="music/mixkit-classic-alarm-995.wav"></audio>
+                <ul id="alarmsList"></ul>
+                <audio id="alarmSound" src="music/mixkit-classic-alarm-995.wav" preload="auto"></audio>
             </div>
         </div>
     </div>
 
     <div id="settingsPanel">
         <div>
-            <span id="toggleViewBtn">
-                <img class="icon" id="toggleViewIcon" src="img/calendar-line.png" alt="Toggle View" />
-            </span>
-            <span id="toggleFormat"><img title="Time Format" class="icon" id="formatIcon" src="img/24.png" alt="Format" /></span>
+            <button type="button" class="icon-btn" id="toggleViewBtn" title="Calendar / Clock"
+                aria-label="Toggle calendar and clock view">
+                <img class="icon" id="toggleViewIcon" src="img/calendar-line.png" alt="" />
+            </button>
+            <button type="button" class="icon-btn" id="toggleFormat" title="Time Format"
+                aria-label="Toggle 12-hour and 24-hour format">
+                <img class="icon" id="formatIcon" src="img/24.png" alt="" />
+            </button>
         </div>
         <div>
-            <span title="Alarm" id="toggleAlarmBtn"><img src="img/circular-alarm-clock-tool.png" class="icon" alt="Alarm" /></span>
-            <span title="Stop Watch" id="toggleStopwatchBtn"><img src="img/stop.png" class="icon" alt="Stopwatch" /></span>
+            <button type="button" class="icon-btn" id="toggleAlarmBtn" title="Alarm" aria-label="Toggle alarm panel">
+                <img src="img/circular-alarm-clock-tool.png" class="icon" alt="" />
+            </button>
+            <button type="button" class="icon-btn" id="toggleStopwatchBtn" title="Stop Watch"
+                aria-label="Toggle stopwatch">
+                <img src="img/stop.png" class="icon" alt="" />
+            </button>
         </div>
         <div>
-            <span title="Help" id="toggleTimeInfoBtn"><img src="img/question-mark.png" class="icon" alt="Help" /></span>
-            <span id="toggleFullscreenBtn" title="Full Screen"><img src="img/fullscreen-line.png" class="icon" alt="Fullscreen" /></span>
+            <button type="button" class="icon-btn" id="toggleTimeInfoBtn" title="Help"
+                aria-label="Toggle time information panel">
+                <img src="img/question-mark.png" class="icon" alt="" />
+            </button>
+            <button type="button" class="icon-btn" id="toggleFullscreenBtn" title="Full Screen"
+                aria-label="Toggle full screen">
+                <img src="img/fullscreen-line.png" class="icon" alt="" />
+            </button>
         </div>
     </div>
-    <div id="settingsToggle" class="icon"><img src="img/equalizer-line.png" alt="Settings" /></div>
+    <button type="button" id="settingsToggle" class="icon-btn" title="Settings" aria-label="Toggle settings panel">
+        <img src="img/equalizer-line.png" class="icon" alt="" />
+    </button>
 
     <div class="time-info-container" id="timeInfoContainer">
         <div class="time-info-item">
